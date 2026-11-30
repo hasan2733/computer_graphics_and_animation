@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lab 01 · Moving Triangle | Computer Graphics &amp; Animation</title>
+    <title>Lab 01 · Static Triangle | Computer Graphics &amp; Animation</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237bdcff'/%3E%3Cstop offset='100%25' stop-color='%23b88cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M32 14 L46 48 L39.5 48 L36.5 40 L27.5 40 L24.5 48 L18 48 Z M32 23 L29 35 L35 35 Z' fill='url(%23g)'/%3E%3C/svg%3E" type="image/svg+xml">
     <style>
       :root {
@@ -152,11 +152,11 @@
     <main class="page-main">
       <div class="page-info">
         <span class="eyebrow">Lab 01 · WebGL Exercise</span>
-        <h1>Moving Triangle</h1>
-        <p>Click on the canvas to move the triangle to the right. When it reaches the edge, it wraps back to the left.</p>
+        <h1>Static Triangle</h1>
+        <p>A first WebGL drawing exercise introducing vertex/fragment shaders, vertex buffers, and rendering a static red triangle with <code>TRIANGLES</code>.</p>
       </div>
 
-      <canvas id="moving_triangle" width="800" height="500"></canvas>
+      <canvas id="lab_01" width="500" height="500"></canvas>
     </main>
 
     <!-- Footer -->
@@ -191,68 +191,58 @@
       });
 
       /* WebGL */
-      var canvas = document.getElementById("moving_triangle");
+      var canvas = document.getElementById("lab_01");
       var gl = canvas.getContext("webgl");
 
       if (!gl) {
         canvas.insertAdjacentHTML('afterend', '<p style="color:#ff6b6b;margin-top:16px;">WebGL is not supported by this browser.</p>');
       } else {
-        var vertexShaderSource = `
-            attribute vec3 a_coords;
-            uniform float u_shift;
-            void main() {
-              gl_Position = vec4(a_coords.x + u_shift, a_coords.y, a_coords.z, 1.0);
-            }
-        `;
-        var fragmentShaderSource = `
-            precision mediump float;
-            uniform vec3 u_color;
-            void main() {
-              gl_FragColor = vec4(u_color, 1.0);
-            }
-        `;
-        var vsh = gl.createShader(gl.VERTEX_SHADER);
-        gl.shaderSource(vsh, vertexShaderSource); gl.compileShader(vsh);
-        var fsh = gl.createShader(gl.FRAGMENT_SHADER);
-        gl.shaderSource(fsh, fragmentShaderSource); gl.compileShader(fsh);
-        var prog = gl.createProgram();
-        gl.attachShader(prog, vsh); gl.attachShader(prog, fsh);
-        gl.linkProgram(prog); gl.useProgram(prog);
+        gl.clearColor(1.0, 0.75, 0.75, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
 
-        var a_coords_loc = gl.getAttribLocation(prog, "a_coords");
-        var u_shift_loc = gl.getUniformLocation(prog, "u_shift");
-        var u_color_loc = gl.getUniformLocation(prog, "u_color");
+        var vertexShaderSource = `
+            attribute vec3 acoords;
+            void main() {
+                gl_Position = vec4(acoords, 1.0);
+            }
+        `;
+
+        var fragmentShaderSource = `
+            void main() {
+                gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
+            }
+        `;
+
+        var vsh = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vsh, vertexShaderSource);
+        gl.compileShader(vsh);
+
+        var fsh = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fsh, fragmentShaderSource);
+        gl.compileShader(fsh);
+
+        var prog = gl.createProgram();
+        gl.attachShader(prog, vsh);
+        gl.attachShader(prog, fsh);
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        var acoords_location = gl.getAttribLocation(prog, "acoords");
 
         var coords = new Float32Array([
-          -0.7, 0.0, 0.0, -0.03, -0.4, 0.0, -0.03, 0.45, 0.0,
-          0.6, 0.0, 0.0, 0.0,-0.4, 0.0, 0.0, 0.45, 0.0,
-          0.62, 0.0, 0.0, 0.83, 0.3, 0.0, 0.83, -0.3, 0.0,
-          -0.2, 0.47, 0.0, 0.18, 0.47, 0.0, -0.04, 0.63, 0.0,
-          -0.2, -0.42, 0.0, 0.18, -0.42, 0.0, -0.04, -0.61, 0.0
+            0.0, 0.0, 0.0,
+            0.0, 0.5, 0.0,
+            0.5, 0.0, 0.0
         ]);
-        var buf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+
+        var buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         gl.bufferData(gl.ARRAY_BUFFER, coords, gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(a_coords_loc);
-        gl.vertexAttribPointer(a_coords_loc, 3, gl.FLOAT, false, 0, 0);
-        gl.uniform3fv(u_color_loc, new Float32Array([0.48, 0.85, 1.0]));
 
-        var shift = 0.0;
-        gl.uniform1f(u_shift_loc, shift);
+        gl.enableVertexAttribArray(acoords_location);
+        gl.vertexAttribPointer(acoords_location, 3, gl.FLOAT, false, 0, 0);
 
-        function draw() {
-          gl.clearColor(0.04, 0.07, 0.12, 1.0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-        }
-        draw();
-
-        canvas.addEventListener("mousedown", function () {
-          shift += 0.1;
-          if (shift > 1.5) shift = -1.5;
-          gl.uniform1f(u_shift_loc, shift);
-          draw();
-        });
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
     </script>
   </body>

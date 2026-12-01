@@ -6,38 +6,234 @@
     <title>Assignment 01 · Fish Shape | Computer Graphics &amp; Animation</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237bdcff'/%3E%3Cstop offset='100%25' stop-color='%23b88cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M32 14 L46 48 L39.5 48 L36.5 40 L27.5 40 L24.5 48 L18 48 Z M32 23 L29 35 L35 35 Z' fill='url(%23g)'/%3E%3C/svg%3E" type="image/svg+xml">
     <style>
-      :root { --bg:#060b14; --bg-2:#0d1320; --text:#edf3ff; --muted:#a6b3c9; --primary:#7bdcff; --primary-2:#b88cff; --panel-border:rgba(166,196,255,0.18); }
+      :root {
+        --bg: #060b14;
+        --bg-2: #0d1320;
+        --text: #edf3ff;
+        --muted: #a6b3c9;
+        --primary: #7bdcff;
+        --primary-2: #b88cff;
+        --accent: #ffb86b;
+        --panel: rgba(14, 19, 30, 0.78);
+        --panel-border: rgba(166, 196, 255, 0.18);
+      }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
-      body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:radial-gradient(circle at top,rgba(123,220,255,0.14),transparent 30%),linear-gradient(180deg,var(--bg),var(--bg-2)); overflow-x:hidden; }
-      body::before { content:""; position:fixed; inset:0; pointer-events:none; background-image:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,0.7),transparent),radial-gradient(1.5px 1.5px at 70% 55%,rgba(255,255,255,0.6),transparent); background-repeat:repeat; background-size:420px 420px; opacity:0.6; }
-      a { color:inherit; text-decoration:none; }
-      .wrap { width:min(1180px,calc(100% - 32px)); margin:0 auto; }
-      .topbar { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(5,9,16,0.45); border-bottom:1px solid rgba(255,255,255,0.06); }
-      .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:64px; }
-      .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; font-size:0.8rem; }
-      .brand-mark { width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-2)); box-shadow:0 0 18px rgba(123,220,255,0.9); flex-shrink:0; }
-      .nav { display:flex; align-items:center; gap:20px; color:var(--muted); font-size:0.95rem; }
-      .nav a { transition:color 0.2s; } .nav a:hover { color:var(--text); } .nav a[aria-current="page"] { color:var(--primary); }
-      .nav a:focus-visible,.menu-toggle:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
-      .menu-toggle { display:none; align-items:center; justify-content:center; width:42px; height:42px; padding:0; border:1px solid rgba(255,255,255,0.12); border-radius:12px; color:var(--text); background:rgba(255,255,255,0.04); cursor:pointer; }
-      .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after { display:block; width:18px; height:2px; border-radius:2px; background:currentColor; transition:transform 0.2s ease; }
-      .menu-toggle span { position:relative; } .menu-toggle span::before,.menu-toggle span::after { content:""; position:absolute; left:0; }
-      .menu-toggle span::before { transform:translateY(-6px); } .menu-toggle span::after { transform:translateY(6px); }
-      .menu-toggle[aria-expanded="true"] span { background:transparent; } .menu-toggle[aria-expanded="true"] span::before { transform:rotate(45deg); } .menu-toggle[aria-expanded="true"] span::after { transform:rotate(-45deg); }
-      .page-main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 16px 32px; gap:20px; }
-      .page-info { text-align:center; max-width:560px; }
-      .page-info .eyebrow { display:inline-block; padding:6px 12px; border-radius:999px; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--primary); background:rgba(123,220,255,0.1); border:1px solid rgba(123,220,255,0.2); margin-bottom:14px; }
-      .page-info h1 { margin:0 0 10px; font-size:clamp(1.4rem,3vw,2rem); letter-spacing:-0.04em; }
-      .page-info p { margin:0; color:var(--muted); font-size:0.95rem; line-height:1.7; }
-      canvas { border-radius:16px; border:1px solid var(--panel-border); box-shadow:0 20px 60px rgba(0,0,0,0.5); display:block; max-width:calc(100vw - 32px); max-height:calc(100vh - 260px); }
-      footer { padding:18px 0 32px; color:var(--muted); text-align:center; font-size:0.9rem; border-top:1px solid rgba(255,255,255,0.06); }
-      .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin-top:10px; }
-      .footer-links a { color:var(--primary); transition:color 0.2s; } .footer-links a:hover { color:#d6f0ff; }
-      @media (max-width:620px) {
-        .nav { position:absolute; top:calc(100% + 10px); left:16px; right:16px; display:none; flex-direction:column; align-items:stretch; gap:4px; padding:10px; border:1px solid rgba(255,255,255,0.1); border-radius:16px; background:rgba(8,12,21,0.96); box-shadow:0 18px 40px rgba(0,0,0,0.3); z-index:20; }
-        .nav.is-open { display:flex; } .nav a { padding:12px; border-radius:10px; } .nav a:hover { background:rgba(255,255,255,0.06); }
-        .topbar-inner { position:relative; } .menu-toggle { display:inline-flex; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top, rgba(123, 220, 255, 0.14), transparent 30%),
+          linear-gradient(180deg, var(--bg), var(--bg-2));
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.7), transparent),
+          radial-gradient(1.5px 1.5px at 70% 55%, rgba(255,255,255,0.6), transparent),
+          radial-gradient(1.8px 1.8px at 80% 20%, rgba(255,255,255,0.7), transparent),
+          radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,0.5), transparent);
+        background-repeat: repeat;
+        background-size: 420px 420px;
+        opacity: 0.6;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+      .topbar {
+        position: sticky; top: 0; z-index: 10;
+        backdrop-filter: blur(12px);
+        background: rgba(5, 9, 16, 0.45);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; }
+      .brand-mark { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 0 18px rgba(123, 220, 255, 0.9); flex-shrink: 0; }
+      .nav { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 0.95rem; }
+      .nav a { transition: color 0.2s ease; }
+      .nav a:hover { color: var(--text); }
+      .nav a[aria-current="page"] { color: var(--primary); }
+      .nav a:focus-visible, .menu-toggle:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+      .menu-toggle {
+        display: none; align-items: center; justify-content: center;
+        width: 42px; height: 42px; padding: 0;
+        border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+        color: var(--text); background: rgba(255,255,255,0.04); cursor: pointer;
+      }
+      .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+        display: block; width: 18px; height: 2px; border-radius: 2px;
+        background: currentColor; transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      .menu-toggle span { position: relative; }
+      .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+      .menu-toggle span::before { transform: translateY(-6px); }
+      .menu-toggle span::after { transform: translateY(6px); }
+      .menu-toggle[aria-expanded="true"] span { background: transparent; }
+      .menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+
+      .page-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 34px 16px 42px;
+        gap: 18px;
+      }
+      .page-info { text-align: center; max-width: 720px; }
+      .page-info .eyebrow {
+        display: inline-block; padding: 6px 12px; border-radius: 999px;
+        font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--primary); background: rgba(123,220,255,0.1);
+        border: 1px solid rgba(123,220,255,0.2); margin-bottom: 12px;
+      }
+      .page-info h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.04em; }
+      .problem-box {
+        margin: 0 auto;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.65;
+        text-align: left;
+      }
+      .problem-box strong { color: var(--text); }
+      .problem-box code {
+        background: rgba(123,220,255,0.12);
+        color: var(--primary);
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 0.88em;
+      }
+      canvas {
+        border-radius: 16px;
+        border: 1px solid var(--panel-border);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        display: block;
+        max-width: calc(100vw - 32px);
+        max-height: 62vh;
+        
+      }
+      .controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .ctrl-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--panel-border);
+        background: rgba(14, 19, 30, 0.85);
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s, transform 0.15s;
+        user-select: none;
+      }
+      .ctrl-btn:hover { border-color: var(--primary); background: rgba(123,220,255,0.12); transform: translateY(-1px); }
+      .ctrl-btn:active { transform: translateY(0); }
+      .ctrl-hint {
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      kbd {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-family: ui-monospace, monospace;
+        font-size: 0.82rem;
+        color: var(--text);
+      }
+
+      /* Short Code Viewer */
+      .code-card {
+        width: min(760px, 100%);
+        border-radius: 18px;
+        background: rgba(10, 14, 24, 0.88);
+        border: 1px solid var(--panel-border);
+        overflow: hidden;
+      }
+      .code-card summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--primary);
+        user-select: none;
+      }
+      .code-card summary::-webkit-details-marker { display: none; }
+      .code-card summary:hover { background: rgba(123,220,255,0.06); }
+      .code-head-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 18px;
+        border-top: 1px solid rgba(255,255,255,0.07);
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        background: rgba(255,255,255,0.02);
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .copy-btn {
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.05);
+        color: var(--text);
+        font-size: 0.78rem;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+      .code-card pre {
+        margin: 0;
+        padding: 16px 18px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: #d7e6ff;
+      }
+
+      footer {
+        padding: 18px 0 32px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+      .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+      .footer-links a { color: var(--primary); transition: color 0.2s; }
+      .footer-links a:hover { color: #d6f0ff; }
+      @media (max-width: 620px) {
+        .nav { position: absolute; top: calc(100% + 10px); left: 16px; right: 16px; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(8,12,21,0.96); box-shadow: 0 18px 40px rgba(0,0,0,0.3); z-index: 20; }
+        .nav.is-open { display: flex; }
+        .nav a { padding: 12px; border-radius: 10px; }
+        .nav a:hover { background: rgba(255,255,255,0.06); }
+        .topbar-inner { position: relative; }
+        .menu-toggle { display: inline-flex; }
       }
     </style>
   </head>
@@ -45,7 +241,8 @@
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a class="brand" href="../index.html" aria-label="Computer Graphics home">
-          <span class="brand-mark"></span><span>Computer Graphics</span>
+          <span class="brand-mark"></span>
+          <span>Computer Graphics</span>
         </a>
         <nav class="nav" id="main-navigation" aria-label="Main navigation">
           <a href="../index.html">Home</a>
@@ -55,17 +252,64 @@
           <a href="../lab-work-index.html" aria-current="page">Lab Documentation</a>
           <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation"><span></span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
+          <span></span>
+        </button>
       </div>
     </header>
 
     <main class="page-main">
       <div class="page-info">
-        <span class="eyebrow">Assignment 01 · WebGL</span>
+        <span class="eyebrow">Assignment 01 · Geometry Composition</span>
         <h1>Fish Shape</h1>
-        <p>A fish composed of multiple triangles, demonstrating primitive shapes and geometry composition in WebGL.</p>
+        <div class="problem-box">
+          <strong>Problem Statement:</strong> Compose a recognizable 2D fish silhouette by combining 5 WebGL triangles (15 vertices total: front body, rear body, tail, dorsal fin, and ventral fin) in a single buffer.
+        </div>
       </div>
+
       <canvas id="drawFish" width="500" height="500"></canvas>
+
+      <div class="controls-bar">
+        <span class="ctrl-hint">Static WebGL render · 5 triangles (15 vertices)</span>
+      </div>
+
+      <details class="code-card" id="code">
+        <summary>
+          <span>View Short WebGL Code</span>
+          <span style="font-size:0.8rem;color:var(--muted);">Click to expand / collapse</span>
+        </summary>
+        <div class="code-head-actions">
+          <span>Minimal WebGL implementation</span>
+          <button class="copy-btn" type="button" id="copyCodeBtn">Copy Code</button>
+        </div>
+        <pre><code id="shortCodeBlock">&lt;canvas id=&quot;drawFish&quot; width=&quot;500&quot; height=&quot;500&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  var canvas = document.getElementById(&quot;drawFish&quot;);
+  var gl = canvas.getContext(&quot;webgl&quot;);
+  gl.clearColor(0.71, 0.90, 0.94, 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+
+  var vSrc = `attribute vec3 acoords; void main() { gl_Position = vec4(acoords, 1.0); }`;
+  var fSrc = `void main() { gl_FragColor = vec4(0.05, 0.29, 0.34, 1.0); }`;
+  var vsh = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vsh, vSrc); gl.compileShader(vsh);
+  var fsh = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fsh, fSrc); gl.compileShader(fsh);
+  var prog = gl.createProgram(); gl.attachShader(prog, vsh); gl.attachShader(prog, fsh);
+  gl.linkProgram(prog); gl.useProgram(prog);
+
+  var loc = gl.getAttribLocation(prog, &quot;acoords&quot;);
+  var coords = new Float32Array([
+    -0.7,  0.0,  0,  -0.03, -0.4,  0,  -0.03,  0.45, 0, // Body left
+     0.6,  0.0,  0,   0.0,  -0.4,  0,   0.0,   0.45, 0, // Body right
+     0.62, 0.0,  0,   0.83,  0.3,  0,   0.83, -0.3,  0, // Tail
+    -0.2,  0.47, 0,   0.18,  0.47, 0,  -0.04,  0.63, 0, // Top fin
+    -0.2, -0.42, 0,   0.18, -0.42, 0,  -0.04, -0.61, 0  // Bottom fin
+  ]);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, coords, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 15);
+&lt;/script&gt;</code></pre>
+      </details>
     </main>
 
     <footer>
@@ -81,30 +325,62 @@
     </footer>
 
     <script>
-      const menuToggle = document.querySelector(".menu-toggle"), nav = document.querySelector(".nav");
-      menuToggle.addEventListener("click",()=>{ const o=menuToggle.getAttribute("aria-expanded")==="true"; menuToggle.setAttribute("aria-expanded",String(!o)); menuToggle.setAttribute("aria-label",o?"Open navigation":"Close navigation"); nav.classList.toggle("is-open",!o); });
-      nav.addEventListener("click",(e)=>{ if(e.target.matches("a")){ menuToggle.setAttribute("aria-expanded","false"); menuToggle.setAttribute("aria-label","Open navigation"); nav.classList.remove("is-open"); } });
+      const menuToggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".nav");
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+        nav.classList.toggle("is-open", !isOpen);
+      });
+      nav.addEventListener("click", (e) => {
+        if (e.target.matches("a")) {
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+          nav.classList.remove("is-open");
+        }
+      });
+
+      const codeDetails = document.getElementById("code");
+      if (window.location.hash === "#code") {
+        codeDetails.open = true;
+      }
+      document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+        const text = document.getElementById("shortCodeBlock").textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          const btn = document.getElementById("copyCodeBtn");
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy Code"), 1500);
+        } catch (_) {}
+      });
 
       var canvas = document.getElementById("drawFish");
       var gl = canvas.getContext("webgl");
-      gl.clearColor(0.71, 0.90, 0.94, 1.0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      var vSrc = `attribute vec3 acoords; void main(){ gl_Position = vec4(acoords,1.0); }`;
-      var fSrc = `void main(){ gl_FragColor = vec4(0.05,0.29,0.34,1.0); }`;
-      var vsh = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vsh,vSrc); gl.compileShader(vsh);
-      var fsh = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fsh,fSrc); gl.compileShader(fsh);
-      var prog = gl.createProgram(); gl.attachShader(prog,vsh); gl.attachShader(prog,fsh); gl.linkProgram(prog); gl.useProgram(prog);
-      var aLoc = gl.getAttribLocation(prog,"acoords");
-      var coords = new Float32Array([
-        -0.7,0.0,0.0, -0.03,-0.4,0.0, -0.03,0.45,0.0,
-        0.6,0.0,0.0, 0.0,-0.4,0.0, 0.0,0.45,0.0,
-        0.62,0.0,0.0, 0.83,0.3,0.0, 0.83,-0.3,0.0,
-        -0.2,0.47,0.0, 0.18,0.47,0.0, -0.04,0.63,0.0,
-        -0.2,-0.42,0.0, 0.18,-0.42,0.0, -0.04,-0.61,0.0
-      ]);
-      var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,coords,gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc,3,gl.FLOAT,false,0,0);
-      gl.drawArrays(gl.TRIANGLES,0,15);
+      if (!gl) {
+        canvas.insertAdjacentHTML("afterend", '<p style="color:#ff6b6b;">WebGL is not supported.</p>');
+      } else {
+        gl.clearColor(0.71, 0.90, 0.94, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        var vSrc = `attribute vec3 acoords; void main(){ gl_Position = vec4(acoords,1.0); }`;
+        var fSrc = `void main(){ gl_FragColor = vec4(0.05,0.29,0.34,1.0); }`;
+        var vsh = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vsh, vSrc); gl.compileShader(vsh);
+        var fsh = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fsh, fSrc); gl.compileShader(fsh);
+        var prog = gl.createProgram(); gl.attachShader(prog, vsh); gl.attachShader(prog, fsh);
+        gl.linkProgram(prog); gl.useProgram(prog);
+        var aLoc = gl.getAttribLocation(prog, "acoords");
+        var coords = new Float32Array([
+          -0.7,0.0,0.0, -0.03,-0.4,0.0, -0.03,0.45,0.0,
+          0.6,0.0,0.0, 0.0,-0.4,0.0, 0.0,0.45,0.0,
+          0.62,0.0,0.0, 0.83,0.3,0.0, 0.83,-0.3,0.0,
+          -0.2,0.47,0.0, 0.18,0.47,0.0, -0.04,0.63,0.0,
+          -0.2,-0.42,0.0, 0.18,-0.42,0.0, -0.04,-0.61,0.0
+        ]);
+        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, coords, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 15);
+      }
     </script>
   </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hasan2733.github.io/computer_graphics_and_animation/sitemap.xml

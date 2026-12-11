@@ -1,174 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lab Documentation | Computer Graphics & Animation</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237bdcff'/%3E%3Cstop offset='100%25' stop-color='%23b88cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M32 14 L46 48 L39.5 48 L36.5 40 L27.5 40 L24.5 48 L18 48 Z M32 23 L29 35 L35 35 Z' fill='url(%23g)'/%3E%3C/svg%3E" type="image/svg+xml">
-    <style>
-      :root { --bg: #060b14; --bg-2: #0d1320; --panel: rgba(15,20,32,.72); --panel-border: rgba(166,196,255,.18); --text: #edf3ff; --muted: #a6b3c9; --primary: #7bdcff; --primary-2: #b88cff; --accent: #ffb86b; }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body { margin: 0; min-height: 100vh; font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: radial-gradient(circle at top, rgba(123,220,255,.18), transparent 30%), radial-gradient(circle at bottom right, rgba(184,140,255,.14), transparent 25%), linear-gradient(180deg, var(--bg), var(--bg-2)); overflow-x: hidden; }
-      a { color: inherit; text-decoration: none; }
-      .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
-      .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(5,9,16,.45); border-bottom: 1px solid rgba(255,255,255,.06); }
-      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 74px; }
-      .menu-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); background: rgba(255,255,255,.04); cursor: pointer; }
-      .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
-      .menu-toggle span { position: relative; } .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; } .menu-toggle span::before { transform: translateY(-6px); } .menu-toggle span::after { transform: translateY(6px); }
-      .menu-toggle[aria-expanded="true"] span { background: transparent; } .menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); } .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
-      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
-      .brand-mark { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 0 18px rgba(123,220,255,.9); }
-      .nav { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: .95rem; }
-      .nav a { transition: color .2s ease; } .nav a:hover { color: var(--text); }
-      .nav a:focus-visible, .btn:focus-visible, .card-link:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-      .section { padding: 60px 0 80px; }
-      .section h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; margin-bottom: 24px; }
-      .section-label { color: var(--muted); font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
-      .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-      .lab-card { background: rgba(14,19,30,.72); border: 1px solid var(--panel-border); border-radius: 22px; padding: 24px; min-height: 280px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
-      .lab-card h3 { margin: 0 0 12px; font-size: 1.3rem; color: var(--primary); }
-      .lab-card p { color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
-      .lab-links { display: flex; flex-wrap: wrap; gap: 12px; }
-      .lab-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .85rem; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.02); color: var(--primary); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-      .lab-link:hover { transform: translateY(-2px); border-color: var(--primary); background: rgba(123,220,255,.15); }
-      .lab-link.source { color: var(--accent); }
-      .lab-link.source:hover { border-color: var(--accent); background: rgba(255,184,107,.15); }
-      .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; margin-top: 30px; }
-      .back-link:hover { color: #d6f0ff; }
-      footer { padding: 18px 0 42px; color: var(--muted); text-align: center; }
-      .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
-      .footer-links a { color: var(--primary); }
-      @media (max-width: 620px) { .nav { position: absolute; top: calc(100% + 10px); left: 16px; right: 16px; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(8,12,21,.96); box-shadow: 0 18px 40px rgba(0,0,0,.3); } .nav.is-open { display: flex; } .nav a { padding: 12px; border-radius: 10px; } .nav a:hover { background: rgba(255,255,255,.06); } .topbar-inner { min-height: 64px; } .menu-toggle { display: inline-flex; } }
-    </style>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <a class="brand" href="index.html" aria-label="Computer Graphics home"><span class="brand-mark"></span><span>Computer Graphics</span></a>
-        <nav class="nav" id="main-navigation" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="index.html#experiences">Experiences</a>
-          <a href="index.html#lab-work">Lab Work</a>
-          <a href="about-the-author.html">About the Author</a>
-          <a href="lab-work-index.html" aria-current="page">Lab Documentation</a>
-          <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">GitHub</a>
-        </nav>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation"><span></span></button>
-      </div>
-    </header>
-    <main class="wrap">
-      <section class="section">
-        <p class="section-label">Coursework collection</p>
-        <h2>Lab Work Documentation</h2>
-        <p style="color:var(--muted);max-width:720px;margin-bottom:32px;">Each lab below includes a brief description of the concepts explored, a link to the live result, and a link to view the source code.</p>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab Documentation | Computer Graphics &amp; Animation</title>
+<meta name="description" content="Documentation for 8 WebGL coursework labs: shaders, buffers, uniforms, primitives, translation and animation — each with a live result and source view." />
+<meta name="theme-color" content="#060b14" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237bdcff'/%3E%3Cstop offset='100%25' stop-color='%23b88cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M32 14 L46 48 L39.5 48 L36.5 40 L27.5 40 L24.5 48 L18 48 Z M32 23 L29 35 L35 35 Z' fill='url(%23g)'/%3E%3C/svg%3E" type="image/svg+xml" />
+<style>
+:root{--bg:#060b14;--bg2:#0d1320;--border:rgba(166,196,255,.18);--text:#edf3ff;--muted:#a6b3c9;--primary:#7bdcff;--violet:#b88cff;--accent:#ffb86b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at top,rgba(123,220,255,.18),transparent 30%),radial-gradient(circle at bottom right,rgba(184,140,255,.14),transparent 25%),linear-gradient(180deg,var(--bg),var(--bg2));overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#031019;padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;z-index:50}
+.skip:focus{left:0}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,9,16,.55);border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.brand-mark{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--violet));box-shadow:0 0 18px rgba(123,220,255,.9)}
+.nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.95rem}
+.nav a:hover{color:var(--text)}.nav a[aria-current="page"]{color:var(--primary)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:var(--text);background:rgba(255,255,255,.04);cursor:pointer;font-size:1.1rem}
+.section{padding:60px 0 80px}
+.section h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:0 0 16px}
+.section-label{color:var(--muted);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.intro{color:var(--muted);max-width:720px;line-height:1.7;margin:0 0 26px}
+.search{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);font-size:1rem;margin-bottom:28px}
+.search::placeholder{color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.lab-card{background:rgba(14,19,30,.72);border:1px solid var(--border);border-radius:22px;padding:24px;min-height:280px;transition:transform .2s ease,border-color .2s ease}
+.lab-card:hover{transform:translateY(-4px);border-color:rgba(123,220,255,.45)}
+.lab-card[hidden]{display:none}
+.lab-card h3{margin:0 0 12px;font-size:1.3rem;color:var(--primary)}
+.lab-card p{color:var(--muted);line-height:1.7;margin:0 0 16px}
+.lab-card code{color:var(--accent)}
+.concepts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.concepts span{font-size:.74rem;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
+.lab-links{display:flex;flex-wrap:wrap;gap:12px}
+.lab-link{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.88rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);color:var(--primary)}
+.lab-link:hover{border-color:var(--primary);background:rgba(123,220,255,.15)}
+.lab-link.source{color:var(--accent)}
+.lab-link.source:hover{border-color:var(--accent);background:rgba(255,184,107,.15)}
+.empty{display:none;color:var(--muted);border:1px dashed var(--border);border-radius:18px;padding:26px;text-align:center}
+.empty.show{display:block}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;margin-top:30px}
+footer{padding:18px 0 42px;color:var(--muted);text-align:center}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:10px}
+.footer-links a{color:var(--primary)}
+@media(max-width:620px){
+.nav{position:absolute;top:calc(100% + 10px);left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:4px;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(8,12,21,.96)}
+.nav.is-open{display:flex}.nav a{padding:12px;border-radius:10px}
+.menu-toggle{display:inline-flex}.lab-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#labs">Skip to labs</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Computer Graphics home"><span class="brand-mark"></span><span>Computer Graphics</span></a>
+    <nav class="nav" id="main-navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#experiences">Experiences</a>
+      <a href="index.html#lab-work">Lab Work</a>
+      <a href="about-the-author.html">About the Author</a>
+      <a href="lab-work-index.html" aria-current="page">Lab Documentation</a>
+      <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">☰</button>
+  </div>
+</header>
 
-        <div class="lab-grid">
-          <article class="lab-card">
-            <h3>Lab 01 · Static Triangle</h3>
-            <p>First WebGL exercise introducing vertex and fragment shaders, vertex buffers, and primitive rendering by drawing a static red triangle on a soft pink canvas.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/lab_01.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/lab_01.html#code">View Source →</a>
-            </div>
-          </article>
+<main class="wrap">
+  <section class="section" id="labs">
+    <p class="section-label">Coursework collection</p>
+    <h2>Lab Work Documentation</h2>
+    <p class="intro">Each lab below explains the concepts explored and links to the live result and its source view. Search by concept — try “uniform”, “shader” or “keyboard”.</p>
+    <input class="search" id="lab-search" type="search" placeholder="Search labs by name or concept…" aria-label="Search labs" />
+    <p class="empty" id="empty-state">No lab matches that search — try “triangle” or “uniform”.</p>
 
-          <article class="lab-card">
-            <h3>Lab 02 · Moving Triangle</h3>
-            <p>Demonstrates triangle translation across the canvas using a vertex shader uniform (<code>u_shift</code>) with click, keyboard (← →), and button controls plus edge wrapping.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/lab_02.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/lab_02.html#code">View Source →</a>
-            </div>
-          </article>
+    <div class="lab-grid">
+      <article class="lab-card" data-search="static triangle shaders buffers primitive red pink">
+        <h3>Lab 01 · Static Triangle</h3>
+        <p>First WebGL exercise introducing vertex and fragment shaders, vertex buffers, and primitive rendering by drawing a static red triangle on a soft pink canvas.</p>
+        <div class="concepts"><span>Vertex shader</span><span>Fragment shader</span><span>Buffers</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_01.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_01.html#code">View Source →</a></div>
+      </article>
 
-          <article class="lab-card">
-            <h3>Lab 02 · Practice Problem 01 (Triangle Color)</h3>
-            <p>Draws a triangle in WebGL and uses a fragment shader uniform (<code>u_FragColor</code>) to toggle the triangle color between red and green on every mouse click.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/lab_02_practice_problem_01.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/lab_02_practice_problem_01.html#code">View Source →</a>
-            </div>
-          </article>
+      <article class="lab-card" data-search="moving triangle translation uniform u_shift keyboard click wrapping">
+        <h3>Lab 02 · Moving Triangle</h3>
+        <p>Demonstrates triangle translation across the canvas using a vertex shader uniform (<code>u_shift</code>) with click, keyboard (← →), and button controls plus edge wrapping.</p>
+        <div class="concepts"><span>Uniforms</span><span>Translation</span><span>Keyboard</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02.html#code">View Source →</a></div>
+      </article>
 
-          <article class="lab-card">
-            <h3>Lab 02 · Practice Problem 02 (Canvas Color)</h3>
-            <p>Uses a full-screen quad (two triangles) as a custom background behind a blue triangle, toggling the background color between red and green on canvas click.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/lab_02_practice_problem_02.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/lab_02_practice_problem_02.html#code">View Source →</a>
-            </div>
-          </article>
+      <article class="lab-card" data-search="practice 01 triangle color fragment uniform u_fragcolor click red green">
+        <h3>Lab 02 · Practice Problem 01 (Triangle Color)</h3>
+        <p>Draws a triangle in WebGL and uses a fragment shader uniform (<code>u_FragColor</code>) to toggle the triangle color between red and green on every mouse click.</p>
+        <div class="concepts"><span>Fragment uniform</span><span>Click events</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_01.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_01.html#code">View Source →</a></div>
+      </article>
 
-          <article class="lab-card">
-            <h3>Lab 02 · Practice Problem 03 (Forward &amp; Backward)</h3>
-            <p>Translates a red triangle horizontally using <code>u_shift</code> and reverses its direction automatically when it hits either boundary (<code>0.0</code> to <code>1.5</code>).</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/lab_02_practice_problem_03.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/lab_02_practice_problem_03.html#code">View Source →</a>
-            </div>
-          </article>
+      <article class="lab-card" data-search="practice 02 canvas color background quad blue triangle click">
+        <h3>Lab 02 · Practice Problem 02 (Canvas Color)</h3>
+        <p>Uses a full-screen quad (two triangles) as a custom background behind a blue triangle, toggling the background color between red and green on canvas click.</p>
+        <div class="concepts"><span>Background quad</span><span>Layering</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_02.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_02.html#code">View Source →</a></div>
+      </article>
 
-          <article class="lab-card">
-            <h3>Assignment 01 · Fish Shape</h3>
-            <p>Compose a recognizable fish using multiple triangles. Practices combining primitives to form complex geometry in WebGL, using a single color shader.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/assignment_01.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/assignment_01.html#code">View Source →</a>
-            </div>
-          </article>
+      <article class="lab-card" data-search="practice 03 forward backward motion boundary reverse u_shift">
+        <h3>Lab 02 · Practice Problem 03 (Forward &amp; Backward)</h3>
+        <p>Translates a red triangle horizontally using <code>u_shift</code> and reverses its direction automatically when it hits either boundary (<code>0.0</code> to <code>1.5</code>).</p>
+        <div class="concepts"><span>Animation loop</span><span>Boundaries</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_03.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_03.html#code">View Source →</a></div>
+      </article>
 
-          <article class="lab-card">
-            <h3>Assignment 02 · Running Car (2D)</h3>
-            <p>An animated 2D car built from triangles, rectangles, and circles. Keyboard arrows (← →) or on-screen controls move the car left/right with wrapping; demonstrates attribute-based vertex animation and per-vertex colors.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/assignment_02.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/assignment_02.html#code">View Source →</a>
-            </div>
-          </article>
+      <article class="lab-card" data-search="assignment 01 fish shape triangles composition geometry">
+        <h3>Assignment 01 · Fish Shape</h3>
+        <p>Compose a recognizable fish using multiple triangles. Practices combining primitives to form complex geometry in WebGL, using a single color shader.</p>
+        <div class="concepts"><span>Composition</span><span>Geometry</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/assignment_01.html">View Result →</a><a class="lab-link source" href="Lab_work/assignment_01.html#code">View Source →</a></div>
+      </article>
 
-          <article class="lab-card">
-            <h3>Lab Test 01 · House</h3>
-            <p>Draw a house-like structure using filled rectangles and an outlined triangle roof. Canvas background is set to a pink tone; demonstrates use of TRIANGLES and LINE_LOOP primitives.</p>
-            <div class="lab-links">
-              <a class="lab-link" href="Lab_work/Lab_test_01.html">View Result →</a>
-              <a class="lab-link source" href="Lab_work/Lab_test_01.html#code">View Source →</a>
-            </div>
-          </article>
-        </div>
+      <article class="lab-card" data-search="assignment 02 running car keyboard arrows animation per-vertex colors">
+        <h3>Assignment 02 · Running Car (2D)</h3>
+        <p>An animated 2D car built from triangles, rectangles, and circles. Keyboard arrows (← →) or on-screen controls move the car left/right with wrapping; demonstrates attribute-based vertex animation and per-vertex colors.</p>
+        <div class="concepts"><span>Attributes</span><span>Per-vertex color</span><span>Keyboard</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/assignment_02.html">View Result →</a><a class="lab-link source" href="Lab_work/assignment_02.html#code">View Source →</a></div>
+      </article>
 
-        <a class="back-link" href="index.html">← Back to Home</a>
-      </section>
-    </main>
+      <article class="lab-card" data-search="lab test 01 house rectangles line_loop primitives pink">
+        <h3>Lab Test 01 · House</h3>
+        <p>Draw a house-like structure using filled rectangles and an outlined triangle roof. Canvas background is set to a pink tone; demonstrates use of TRIANGLES and LINE_LOOP primitives.</p>
+        <div class="concepts"><span>TRIANGLES</span><span>LINE_LOOP</span></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/Lab_test_01.html">View Result →</a><a class="lab-link source" href="Lab_work/Lab_test_01.html#code">View Source →</a></div>
+      </article>
+    </div>
 
-    <footer>
-      <div>© 2026 Computer Graphics and Animation</div>
-      <div class="footer-links">
-        <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">View source on GitHub</a>
-        <a href="https://abidhasan27.me" target="_blank" rel="noreferrer">My Portfolio</a>
-        <a href="about-the-author.html">About the Author</a>
-      </div>
-    </footer>
+    <a class="back-link" href="index.html">← Back to Home</a>
+  </section>
+</main>
 
-    <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector(".nav");
+<footer>
+  <div>© 2026 Computer Graphics and Animation · Built by Abid Hasan</div>
+  <div class="footer-links">
+    <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+    <a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">My Portfolio</a>
+    <a href="about-the-author.html">About the Author</a>
+  </div>
+</footer>
 
-      menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-        nav.classList.toggle("is-open", !isOpen);
-      });
+<script>
+(function () {
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.querySelector(".nav");
+  function setNav(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    nav.classList.toggle("is-open", open);
+  }
+  toggle.addEventListener("click", function () {
+    setNav(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  nav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setNav(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setNav(false);
+  });
 
-      nav.addEventListener("click", (event) => {
-        if (event.target.matches("a")) {
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open navigation");
-          nav.classList.remove("is-open");
-        }
-      });
-    </script>
-  </body>
+  var search = document.getElementById("lab-search");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".lab-card"));
+  var empty = document.getElementById("empty-state");
+  search.addEventListener("input", function () {
+    var query = search.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var haystack = (card.textContent + " " + (card.getAttribute("data-search") || "")).toLowerCase();
+      var show = !query || query.split(/\s+/).every(function (word) { return haystack.indexOf(word) !== -1; });
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    empty.classList.toggle("show", visible === 0);
+  });
+})();
+</script>
+</body>
 </html>

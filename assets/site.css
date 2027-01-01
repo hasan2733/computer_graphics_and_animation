@@ -88,3 +88,43 @@ body.site-shell-overlay .hud{padding-top:92px;padding-bottom:64px;box-sizing:bor
 @media (prefers-reduced-motion:reduce){
   .site-skip,.site-nav a,.site-menu-toggle span,.site-menu-toggle span::before,.site-menu-toggle span::after{transition:none}
 }
+
+/* Modern + fast layer (2027-01-01): view transitions, instant-feel
+   navigation, content-visibility for off-screen cards, refined shell. */
+:root{color-scheme:dark}
+::selection{background:rgba(123,220,255,.35);color:#fff}
+html{scrollbar-color:rgba(123,220,255,.45) #060b14}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+img{max-width:100%}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:site-page-out .18s ease both}
+::view-transition-new(root){animation:site-page-in .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes site-page-out{to{opacity:0}}
+@keyframes site-page-in{from{opacity:0;transform:translateY(10px)}}
+.site-header{box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(123,220,255,.55),rgba(184,140,255,.55),transparent)}
+.site-header{position:sticky}
+body.site-shell-overlay .site-header{position:fixed}
+.site-brand-mark{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.site-brand:hover .site-brand-mark{transform:rotate(40deg) scale(1.06)}
+.site-nav a[aria-current="page"]{background:linear-gradient(120deg,#7bdcff,#a8e6ff)}
+.card,.lab-card{content-visibility:auto;contain-intrinsic-size:auto 240px;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s,box-shadow .28s}
+.card:hover,.lab-card:hover{transform:translateY(-5px);border-color:rgba(123,220,255,.5)!important;box-shadow:0 22px 48px rgba(0,0,0,.42),0 0 0 1px rgba(123,220,255,.12)}
+.card-link{transition:color .2s,gap .2s}
+.btn,.chip,.ctrl-btn{transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,background .2s,box-shadow .2s}
+.btn:hover,.chip:hover{transform:translateY(-2px)}
+.btn:active,.chip:active,.ctrl-btn:active{transform:translateY(0) scale(.98)}
+input[type="search"],input[type="text"]{transition:border-color .2s,box-shadow .2s}
+input[type="search"]:focus,input[type="text"]:focus{border-color:rgba(123,220,255,.65)!important;box-shadow:0 0 0 4px rgba(123,220,255,.14);outline:none}
+.code-card{box-shadow:0 18px 44px rgba(0,0,0,.34)}
+.site-pager a{transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s}
+.site-pager a:hover{transform:translateY(-3px)}
+.site-footer a{transition:color .18s,transform .18s}
+.site-footer nav a:hover{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .card,.lab-card,.btn,.chip,.ctrl-btn,.site-pager a,.site-brand-mark{transition:none}
+  .card:hover,.lab-card:hover,.btn:hover,.chip:hover,.site-pager a:hover{transform:none}
+}

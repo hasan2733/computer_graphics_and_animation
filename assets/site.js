@@ -67,3 +67,26 @@
     el.textContent = String(new Date().getFullYear());
   });
 })();
+
+/* Instant navigation: prerender same-site pages on hover/touch intent
+   (Speculation Rules, Chrome). Other browsers simply ignore it. */
+(function () {
+  "use strict";
+  if (!HTMLScriptElement.supports || !HTMLScriptElement.supports("speculationrules")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var rules = {
+    prerender: [{
+      source: "document",
+      where: { and: [
+        { href_matches: "/*" },
+        { not: { href_matches: "/*#*" } },
+        { not: { selector_matches: "[target=_blank]" } }
+      ]},
+      eagerness: "moderate"
+    }]
+  };
+  var script = document.createElement("script");
+  script.type = "speculationrules";
+  script.textContent = JSON.stringify(rules);
+  document.head.appendChild(script);
+})();

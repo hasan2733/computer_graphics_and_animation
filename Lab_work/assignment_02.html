@@ -47,38 +47,7 @@
       }
       a { color: inherit; text-decoration: none; }
       .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
-      .topbar {
-        position: sticky; top: 0; z-index: 10;
-        backdrop-filter: blur(12px);
-        background: rgba(5, 9, 16, 0.45);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-      }
-      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
-      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; }
-      .brand-mark { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 0 18px rgba(123, 220, 255, 0.9); flex-shrink: 0; }
-      .nav { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 0.95rem; }
-      .nav a { transition: color 0.2s ease; }
-      .nav a:hover { color: var(--text); }
-      .nav a[aria-current="page"] { color: var(--primary); }
-      .nav a:focus-visible, .menu-toggle:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-      .menu-toggle {
-        display: none; align-items: center; justify-content: center;
-        width: 42px; height: 42px; padding: 0;
-        border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
-        color: var(--text); background: rgba(255,255,255,0.04); cursor: pointer;
-      }
-      .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
-        display: block; width: 18px; height: 2px; border-radius: 2px;
-        background: currentColor; transition: transform 0.2s ease, opacity 0.2s ease;
-      }
-      .menu-toggle span { position: relative; }
-      .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
-      .menu-toggle span::before { transform: translateY(-6px); }
-      .menu-toggle span::after { transform: translateY(6px); }
-      .menu-toggle[aria-expanded="true"] span { background: transparent; }
-      .menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
-      .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
-
+      button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
       .page-main {
         flex: 1;
         display: flex;
@@ -217,48 +186,47 @@
         color: #d7e6ff;
       }
 
-      footer {
-        padding: 18px 0 32px;
-        color: var(--muted);
-        text-align: center;
-        font-size: 0.9rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
-      }
-      .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
-      .footer-links a { color: var(--primary); transition: color 0.2s; }
-      .footer-links a:hover { color: #d6f0ff; }
-      @media (max-width: 620px) {
-        .nav { position: absolute; top: calc(100% + 10px); left: 16px; right: 16px; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(8,12,21,0.96); box-shadow: 0 18px 40px rgba(0,0,0,0.3); z-index: 20; }
-        .nav.is-open { display: flex; }
-        .nav a { padding: 12px; border-radius: 10px; }
-        .nav a:hover { background: rgba(255,255,255,0.06); }
-        .topbar-inner { position: relative; }
-        .menu-toggle { display: inline-flex; }
-      }
     </style>
+    <link rel="stylesheet" href="../assets/site.css">
+    <!-- Vertex shader -->
+    <script id="vertex-shader" type="x-shader/x-vertex">
+        attribute vec3 a_position;
+        attribute vec3 a_color;
+        attribute float a_movable;
+        uniform float u_carshift;
+        varying vec3 v_color;
+
+        void main() {
+            vec3 p = a_position;
+            if (a_movable > 0.5) {
+                p.x = p.x + u_carshift;
+            }
+            gl_Position = vec4(p, 1.0);
+            v_color = a_color;
+        }
+    </script>
+
+    <!-- Fragment shader -->
+    <script id="fragment-shader" type="x-shader/x-fragment">
+        precision mediump float;
+        varying vec3 v_color;
+
+        void main() {
+            gl_FragColor = vec4(v_color, 1.0);
+        }
+    </script>
   </head>
   <body>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <a class="brand" href="../index.html" aria-label="Computer Graphics home">
-          <span class="brand-mark"></span>
-          <span>Computer Graphics</span>
-        </a>
-        <nav class="nav" id="main-navigation" aria-label="Main navigation">
-          <a href="../index.html">Home</a>
-          <a href="../index.html#experiences">Experiences</a>
-          <a href="../index.html#lab-work">Lab Work</a>
-          <a href="../about-the-author.html">About the Author</a>
-          <a href="../lab-work-index.html" aria-current="page">Lab Documentation</a>
-          <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">GitHub</a>
-        </nav>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
-          <span></span>
-        </button>
-      </div>
-    </header>
+    <a class="site-skip" href="#main">Skip to lab</a>
+    <header class="site-header"><div class="site-header-inner">
+    <a class="site-brand" href="../index.html" aria-label="Computer Graphics and Animation home"><span class="site-brand-mark" aria-hidden="true"></span><span>Computer Graphics<small>and Animation · WebGL Lab</small></span></a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a href="../index.html">Home</a><a href="../index.html#experiences">Experiences</a><a href="../index.html#lab-work" aria-current="page">Lab Work</a><a href="../lab-work-index.html">Documentation</a><a href="../about-the-author.html">About</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav></div></header>
+    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../lab-work-index.html">Lab Work</a><span aria-hidden="true">/</span><span aria-current="page">Assignment 02 · Running Car</span></nav>
 
-    <main class="page-main">
+    <main class="page-main" id="main">
       <div class="page-info">
         <span class="eyebrow">Assignment 02 · 2D Scene &amp; Animation</span>
         <h1>Running Car (2D Model)</h1>
@@ -275,149 +243,540 @@
 
       <details class="code-card" id="code">
         <summary>
-          <span>View Short WebGL Code</span>
+          <span>View Lab Code</span>
           <span style="font-size:0.8rem;color:var(--muted);">Click to expand / collapse</span>
         </summary>
         <div class="code-head-actions">
-          <span>Minimal WebGL implementation</span>
-          <button class="copy-btn" type="button" id="copyCodeBtn">Copy Code</button>
+          <span>Complete code in lab format — copy it into one .html file and open it</span>
+          <button class="copy-btn" type="button" data-copy-target="shortCodeBlock">Copy Code</button>
         </div>
-        <pre><code id="shortCodeBlock">// Vertex &amp; Fragment shaders for selective car movement + per-vertex color
-var vSrc = `
-  attribute vec3 a_position;
-  attribute vec3 a_color;
-  attribute float a_movable;
-  uniform float u_carshift;
-  varying vec3 v_color;
-  void main() {
-    vec3 p = a_position;
-    if (a_movable &gt; 0.5) p.x += u_carshift;
-    gl_Position = vec4(p, 1.0);
-    v_color = a_color;
-  }`;
-var fSrc = `
-  precision mediump float;
-  varying vec3 v_color;
-  void main() { gl_FragColor = vec4(v_color, 1.0); }`;
+        <pre><code id="shortCodeBlock">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Assignment 02 · Running Car (2D Model)&lt;/title&gt;
 
-// Helper primitives: triangle(), rectangle(), circle(), solidCircle()
-// Keyboard handler:
-document.onkeydown = function (e) {
-  if (e.key === &quot;ArrowRight&quot;) { carShift += 0.01; if (carShift &gt; 1.8) carShift = -0.4; }
-  if (e.key === &quot;ArrowLeft&quot;)  { carShift -= 0.01; if (carShift &lt; -0.4) carShift = 1.8; }
-  draw();
-};</code></pre>
+    &lt;!-- Vertex shader --&gt;
+    &lt;script id="vertex-shader" type="x-shader/x-vertex"&gt;
+        attribute vec3 a_position;
+        attribute vec3 a_color;
+        attribute float a_movable;
+        uniform float u_carshift;
+        varying vec3 v_color;
+
+        void main() {
+            vec3 p = a_position;
+            if (a_movable &gt; 0.5) {
+                p.x = p.x + u_carshift;
+            }
+            gl_Position = vec4(p, 1.0);
+            v_color = a_color;
+        }
+    &lt;/script&gt;
+
+    &lt;!-- Fragment shader --&gt;
+    &lt;script id="fragment-shader" type="x-shader/x-fragment"&gt;
+        precision mediump float;
+        varying vec3 v_color;
+
+        void main() {
+            gl_FragColor = vec4(v_color, 1.0);
+        }
+    &lt;/script&gt;
+
+    &lt;script&gt;
+        var gl;
+        var aPositionLoc;
+        var aColorLoc;
+        var aMovableLoc;
+        var uCarshiftLoc;
+        var vertices = [];
+        var colors = [];
+        var movable = [];
+        var carShift = 0.0;
+
+        function init() {
+            // Get the canvas and the WebGL context
+            var canvas = document.getElementById("2d-model");
+            gl = canvas.getContext("webgl");
+            if (!gl) {
+                alert("WebGL is not supported.");
+                return;
+            }
+
+            // Vertex shader
+            var vertexShader = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vertexShader, document.getElementById("vertex-shader").text);
+            gl.compileShader(vertexShader);
+
+            // Fragment shader
+            var fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fragmentShader, document.getElementById("fragment-shader").text);
+            gl.compileShader(fragmentShader);
+
+            // Create the program and use it
+            var program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            // Build the whole scene into the vertices / colors / movable arrays
+            buildScene();
+
+            // Position buffer
+            aPositionLoc = gl.getAttribLocation(program, "a_position");
+            var positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(aPositionLoc);
+            gl.vertexAttribPointer(aPositionLoc, 3, gl.FLOAT, false, 0, 0);
+
+            // Color buffer
+            aColorLoc = gl.getAttribLocation(program, "a_color");
+            var colorBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(colors), gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(aColorLoc);
+            gl.vertexAttribPointer(aColorLoc, 3, gl.FLOAT, false, 0, 0);
+
+            // Movable buffer: 1 for car vertices, 0 for everything else
+            aMovableLoc = gl.getAttribLocation(program, "a_movable");
+            var movableBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, movableBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(movable), gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(aMovableLoc);
+            gl.vertexAttribPointer(aMovableLoc, 1, gl.FLOAT, false, 0, 0);
+
+            // Car shift uniform
+            uCarshiftLoc = gl.getUniformLocation(program, "u_carshift");
+
+            draw();
+            // Use the left and right arrow keys to drive
+            document.onkeydown = function (event) {
+                if (event.key === "ArrowRight") {
+                    stepCar(0.02);
+                } else if (event.key === "ArrowLeft") {
+                    stepCar(-0.02);
+                }
+            };
+        }
+
+        function draw() {
+            // White background
+            gl.clearColor(1.0, 1.0, 1.0, 1.0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+
+            // Send the car position to the vertex shader
+            gl.uniform1f(uCarshiftLoc, carShift);
+
+            // Draw every triangle of the scene
+            gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 3);
+        }
+
+        // Add one triangle. isCar = true marks its vertices as movable.
+        function triangle(p1, p2, p3, color, isCar) {
+            isCar = isCar || false;
+            vertices.push(p1[0], p1[1], p1[2]);
+            vertices.push(p2[0], p2[1], p2[2]);
+            vertices.push(p3[0], p3[1], p3[2]);
+            for (var i = 0; i &lt; 3; i++) {
+                colors.push(color[0], color[1], color[2]);
+                movable.push(isCar ? 1 : 0);
+            }
+        }
+
+        // Add one rectangle made of two triangles.
+        function rectangle(x1, y1, x2, y2, color, isCar) {
+            isCar = isCar || false;
+            var a = [x1, y1, 0];
+            var b = [x2, y1, 0];
+            var c = [x2, y2, 0];
+            var d = [x1, y2, 0];
+            triangle(a, b, c, color, isCar);
+            triangle(a, c, d, color, isCar);
+        }
+
+        // Add a wheel: dark segments with a light segment every fifth one.
+        function circle(cx, cy, cz, r, segment, isCar) {
+            isCar = isCar || false;
+            for (var i = 0; i &lt; segment; i++) {
+                var a1 = (i * 2 * Math.PI) / segment;
+                var a2 = ((i + 1) * 2 * Math.PI) / segment;
+                var color = (i % 5) ? [0.08, 0.08, 0.08] : [0.9, 0.9, 0.9];
+                triangle(
+                    [cx, cy, 0],
+                    [cx + r * Math.cos(a1), cy + r * Math.sin(a1), 0],
+                    [cx + r * Math.cos(a2), cy + r * Math.sin(a2), 0],
+                    color, isCar
+                );
+            }
+        }
+
+        // Add a solid circle of one color (sun, clouds, door knob).
+        function solidCircle(cx, cy, r, segment, color) {
+            for (var i = 0; i &lt; segment; i++) {
+                var a1 = (i * 2 * Math.PI) / segment;
+                var a2 = ((i + 1) * 2 * Math.PI) / segment;
+                triangle(
+                    [cx, cy, 0],
+                    [cx + r * Math.cos(a1), cy + r * Math.sin(a1), 0],
+                    [cx + r * Math.cos(a2), cy + r * Math.sin(a2), 0],
+                    color
+                );
+            }
+        }
+
+        function buildScene() {
+            // Sky and grass
+            rectangle(-1, -0.3, 1, 1, [0.35, 0.7, 1]);
+            rectangle(-1, -1, 1, -0.3, [0.2, 0.65, 0.2]);
+
+            // Road and its dashed center line
+            rectangle(-1, -0.95, 1, -0.65, [0.25, 0.25, 0.27]);
+            for (var i = -0.9; i &lt; 0.95; i += 0.3) {
+                rectangle(i, -0.8, i + 0.15, -0.75, [1, 1, 1]);
+            }
+
+            // Car body and cabin
+            rectangle(-0.8, -0.86, -0.4, -0.76, [0.9, 0.1, 0.1], true);
+            triangle([-0.76, -0.76, 0], [-0.46, -0.76, 0], [-0.52, -0.66, 0], [0.8, 0.08, 0.08], true);
+            triangle([-0.76, -0.76, 0], [-0.52, -0.66, 0], [-0.7, -0.66, 0], [1, 0.3, 0.25], true);
+
+            // Car windows and pillar
+            triangle([-0.72, -0.76, 0], [-0.5, -0.76, 0], [-0.54, -0.69, 0], [0.6, 0.85, 1], true);
+            triangle([-0.72, -0.76, 0], [-0.54, -0.69, 0], [-0.69, -0.69, 0], [0.85, 0.95, 1], true);
+            rectangle(-0.62, -0.76, -0.6, -0.69, [0.9, 0.1, 0.1], true);
+
+            // Wheels and headlight
+            circle(-0.72, -0.88, 0, 0.05, 20, true);
+            circle(-0.48, -0.88, 0, 0.05, 20, true);
+            rectangle(-0.42, -0.82, -0.39, -0.79, [1, 1, 0], true);
+
+            // House wall, roof and eaves
+            rectangle(0.3, -0.3, 0.8, 0.2, [0.9, 0.67, 0.46]);
+            triangle([0.23, 0.2, 0], [0.87, 0.2, 0], [0.55, 0.52, 0], [0.55, 0.17, 0.08]);
+            rectangle(0.23, 0.17, 0.87, 0.21, [0.32, 0.12, 0.07]);
+
+            // Left window
+            rectangle(0.36, -0.04, 0.48, 0.1, [0.3, 0.14, 0.08]);
+            rectangle(0.37, -0.03, 0.47, 0.09, [0.35, 0.78, 1]);
+            rectangle(0.415, -0.03, 0.425, 0.09, [0.3, 0.14, 0.08]);
+            rectangle(0.37, 0.025, 0.47, 0.035, [0.3, 0.14, 0.08]);
+
+            // Right window
+            rectangle(0.64, -0.04, 0.76, 0.1, [0.3, 0.14, 0.08]);
+            rectangle(0.65, -0.03, 0.75, 0.09, [0.35, 0.78, 1]);
+            rectangle(0.695, -0.03, 0.705, 0.09, [0.3, 0.14, 0.08]);
+            rectangle(0.65, 0.025, 0.75, 0.035, [0.3, 0.14, 0.08]);
+
+            // Door, knob and step
+            rectangle(0.49, -0.3, 0.63, -0.02, [0.3, 0.14, 0.08]);
+            rectangle(0.5, -0.3, 0.62, -0.03, [0.48, 0.23, 0.12]);
+            solidCircle(0.6, -0.17, 0.012, 20, [1, 0.85, 0.1]);
+            rectangle(0.28, -0.32, 0.82, -0.29, [0.48, 0.4, 0.32]);
+
+            // Sun and clouds
+            solidCircle(-0.8, 0.8, 0.25, 30, [1, 0.9, 0.1]);
+            solidCircle(-0.5, 0.7, 0.1, 20, [1, 1, 1]);
+            solidCircle(-0.4, 0.7, 0.1, 20, [1, 1, 1]);
+            solidCircle(-0.45, 0.75, 0.1, 20, [1, 1, 1]);
+            solidCircle(0.5, 0.6, 0.1, 20, [1, 1, 1]);
+            solidCircle(0.6, 0.6, 0.1, 20, [1, 1, 1]);
+            solidCircle(0.55, 0.65, 0.1, 20, [1, 1, 1]);
+
+            // Birds
+            triangle([-0.8, 0.65, 0], [-0.7, 0.55, 0], [-0.78, 0.6, 0], [0.15, 0.15, 0.15]);
+            triangle([-0.7, 0.55, 0], [-0.6, 0.65, 0], [-0.72, 0.6, 0], [0.15, 0.15, 0.15]);
+            triangle([-0.2, 0.8, 0], [-0.1, 0.7, 0], [-0.18, 0.75, 0], [0.15, 0.15, 0.15]);
+            triangle([-0.1, 0.7, 0], [0, 0.8, 0], [-0.12, 0.75, 0], [0.15, 0.15, 0.15]);
+
+            // Tree trunk and foliage
+            rectangle(-0.88, -0.3, -0.92, 0.1, [0.55, 0.27, 0.07]);
+            triangle([-1.2, 0, 0], [-0.7, 0, 0], [-0.89, 0.2, 0], [0.13, 0.55, 0.13]);
+            triangle([-1.2, 0.18, 0], [-0.7, 0.18, 0], [-0.89, 0.32, 0], [0.13, 0.55, 0.13]);
+            triangle([-0.99, 0.3, 0], [-0.8, 0.3, 0], [-0.89, 0.4, 0], [0.13, 0.55, 0.13]);
+        }
+
+        function stepCar(delta) {
+            carShift = carShift + delta;
+            if (carShift &gt; 1.8) {
+                carShift = -0.4;
+            } else if (carShift &lt; -0.4) {
+                carShift = 1.8;
+            }
+            draw();
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body onload="init()"&gt;
+    &lt;canvas id="2d-model" width="800" height="600"&gt;&lt;/canvas&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
       </details>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div>© 2026 Computer Graphics and Animation</div>
-        <div class="footer-links">
-          <a href="../index.html">← Back to Home</a>
-          <a href="../lab-work-index.html">Lab Documentation</a>
-          <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">View on GitHub</a>
-          <a href="../about-the-author.html">About the Author</a>
-        </div>
-      </div>
-    </footer>
+    <nav class="site-pager" aria-label="More labs"><a href="lab_02.html"><small>Previous lab</small>Lab 02 · Moving Triangle</a><a class="next" href="lab_02_practice_problem_01.html"><small>Next lab</small>Practice 01 · Triangle Color</a></nav>
+    <footer class="site-footer"><div class="site-footer-inner">
+    <div><h2>Computer Graphics and Animation</h2><p>Interactive WebGL labs and space experiences by Abid Hasan — shaders, buffers, primitives and motion, running live in the browser.</p></div>
+    <nav aria-label="Explore"><h2>Explore</h2><a href="../index.html">Home</a><a href="../index.html#experiences">Experiences</a><a href="../index.html#lab-work">Lab Work</a><a href="../about-the-author.html">About the Author</a></nav>
+    <nav aria-label="Documentation"><h2>Documentation</h2><a href="../lab-work-index.html">Lab Documentation</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Abid Hasan portfolio</a></nav>
+    </div><div class="site-footer-bottom"><span>© <span data-year>2027</span> Computer Graphics and Animation</span><span>Built with plain HTML, CSS and WebGL — no build step.</span></div></footer>
 
     <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector(".nav");
-      menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-        nav.classList.toggle("is-open", !isOpen);
-      });
-      nav.addEventListener("click", (e) => {
-        if (e.target.matches("a")) {
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open navigation");
-          nav.classList.remove("is-open");
-        }
-      });
+      var gl;
+      var aPositionLoc;
+      var aColorLoc;
+      var aMovableLoc;
+      var uCarshiftLoc;
+      var vertices = [];
+      var colors = [];
+      var movable = [];
+      var carShift = 0.0;
 
-      const codeDetails = document.getElementById("code");
-      if (window.location.hash === "#code") {
-        codeDetails.open = true;
-      }
-      document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-        const text = document.getElementById("shortCodeBlock").textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          const btn = document.getElementById("copyCodeBtn");
-          btn.textContent = "Copied!";
-          setTimeout(() => (btn.textContent = "Copy Code"), 1500);
-        } catch (_) {}
-      });
+      function init() {
+          // Get the canvas and the WebGL context
+          var canvas = document.getElementById("2d-model");
+          gl = canvas.getContext("webgl");
+          if (!gl) {
+              canvas.insertAdjacentHTML("afterend", '<p style="color:#ff6b6b;">WebGL is not supported.</p>');
+              return;
+          }
 
-      var canvas = document.getElementById("2d-model");
-      var gl = canvas.getContext("webgl");
-      if (!gl) {
-        canvas.insertAdjacentHTML("afterend", '<p style="color:#ff6b6b;">WebGL is not supported.</p>');
-      } else {
-        var vertexShaderSource = `attribute vec3 a_position;attribute vec3 a_color;attribute float a_movable;uniform float u_carshift;varying vec3 v_color;void main(){vec3 p=a_position;if(a_movable>0.5)p.x+=u_carshift;gl_Position=vec4(p,1);v_color=a_color;}`;
-        var fragmentShaderSource = `precision mediump float;varying vec3 v_color;void main(){gl_FragColor=vec4(v_color,1);}`;
-        var vsh = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vsh, vertexShaderSource); gl.compileShader(vsh);
-        var fsh = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fsh, fragmentShaderSource); gl.compileShader(fsh);
-        var program = gl.createProgram(); gl.attachShader(program, vsh); gl.attachShader(program, fsh); gl.linkProgram(program); gl.useProgram(program);
-        var vertices = [], colors = [], carShift = 0.0, movable = [];
-        function triangle(p1,p2,p3,color,isCar){isCar=isCar||false;vertices.push(p1[0],p1[1],p1[2],p2[0],p2[1],p2[2],p3[0],p3[1],p3[2]);for(var i=0;i<3;i++){colors.push(color[0],color[1],color[2]);movable.push(isCar?1:0);}}
-        function rectangle(x1,y1,x2,y2,color,isCar){isCar=isCar||false;var a=[x1,y1,0],b=[x2,y1,0],c=[x2,y2,0],d=[x1,y2,0];triangle(a,b,c,color,isCar);triangle(a,c,d,color,isCar);}
-        function circle(cx,cy,cz,r,segment,isCar){isCar=isCar||false;for(var i=0;i<segment;i++){var a1=(i*2*Math.PI)/segment,a2=((i+1)*2*Math.PI)/segment;triangle([cx,cy,0],[cx+r*Math.cos(a1),cy+r*Math.sin(a1),0],[cx+r*Math.cos(a2),cy+r*Math.sin(a2),0],i%5?[0.08,0.08,0.08]:[0.9,0.9,0.9],isCar);}}
-        function solidCircle(cx,cy,r,segment,color){for(var i=0;i<segment;i++){var a1=(i*2*Math.PI)/segment,a2=((i+1)*2*Math.PI)/segment;triangle([cx,cy,0],[cx+r*Math.cos(a1),cy+r*Math.sin(a1),0],[cx+r*Math.cos(a2),cy+r*Math.sin(a2),0],color);}}
-        function draw(){gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(u_carshift,carShift);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);}
-        rectangle(-1,-0.3,1,1,[0.35,0.7,1]);rectangle(-1,-1,1,-0.3,[0.2,0.65,0.2]);
-        rectangle(-1,-0.95,1,-0.65,[0.25,0.25,0.27]);
-        for(var i=-0.9;i<0.95;i+=0.3)rectangle(i,-0.8,i+0.15,-0.75,[1,1,1]);
-        rectangle(-0.8,-0.86,-0.4,-0.76,[0.9,0.1,0.1],true);
-        triangle([-0.76,-0.76,0],[-0.46,-0.76,0],[-0.52,-0.66,0],[0.8,0.08,0.08],true);triangle([-0.76,-0.76,0],[-0.52,-0.66,0],[-0.7,-0.66,0],[1,0.3,0.25],true);
-        triangle([-0.72,-0.76,0],[-0.5,-0.76,0],[-0.54,-0.69,0],[0.6,0.85,1],true);triangle([-0.72,-0.76,0],[-0.54,-0.69,0],[-0.69,-0.69,0],[0.85,0.95,1],true);
-        rectangle(-0.62,-0.76,-0.6,-0.69,[0.9,0.1,0.1],true);
-        circle(-0.72,-0.88,0,0.05,20,true);circle(-0.48,-0.88,0,0.05,20,true);
-        rectangle(-0.42,-0.82,-0.39,-0.79,[1,1,0],true);
-        rectangle(0.3,-0.3,0.8,0.2,[0.9,0.67,0.46]);triangle([0.23,0.2,0],[0.87,0.2,0],[0.55,0.52,0],[0.55,0.17,0.08]);
-        rectangle(0.23,0.17,0.87,0.21,[0.32,0.12,0.07]);
-        rectangle(0.36,-0.04,0.48,0.1,[0.3,0.14,0.08]);rectangle(0.37,-0.03,0.47,0.09,[0.35,0.78,1]);rectangle(0.415,-0.03,0.425,0.09,[0.3,0.14,0.08]);rectangle(0.37,0.025,0.47,0.035,[0.3,0.14,0.08]);
-        rectangle(0.64,-0.04,0.76,0.1,[0.3,0.14,0.08]);rectangle(0.65,-0.03,0.75,0.09,[0.35,0.78,1]);rectangle(0.695,-0.03,0.705,0.09,[0.3,0.14,0.08]);rectangle(0.65,0.025,0.75,0.035,[0.3,0.14,0.08]);
-        rectangle(0.49,-0.3,0.63,-0.02,[0.3,0.14,0.08]);rectangle(0.5,-0.3,0.62,-0.03,[0.48,0.23,0.12]);solidCircle(0.6,-0.17,0.012,20,[1,0.85,0.1]);rectangle(0.28,-0.32,0.82,-0.29,[0.48,0.4,0.32]);
-        solidCircle(-0.8,0.8,0.25,30,[1,0.9,0.1]);
-        solidCircle(-0.5,0.7,0.1,20,[1,1,1]);solidCircle(-0.4,0.7,0.1,20,[1,1,1]);solidCircle(-0.45,0.75,0.1,20,[1,1,1]);
-        solidCircle(0.5,0.6,0.1,20,[1,1,1]);solidCircle(0.6,0.6,0.1,20,[1,1,1]);solidCircle(0.55,0.65,0.1,20,[1,1,1]);
-        triangle([-0.8,0.65,0],[-0.7,0.55,0],[-0.78,0.6,0],[0.15,0.15,0.15]);triangle([-0.7,0.55,0],[-0.6,0.65,0],[-0.72,0.6,0],[0.15,0.15,0.15]);
-        triangle([-0.2,0.8,0],[-0.1,0.7,0],[-0.18,0.75,0],[0.15,0.15,0.15]);triangle([-0.1,0.7,0],[0,0.8,0],[-0.12,0.75,0],[0.15,0.15,0.15]);
-        rectangle(-0.88,-0.3,-0.92,0.1,[0.55,0.27,0.07]);triangle([-1.2,0,0],[-0.7,0,0],[-0.89,0.2,0],[0.13,0.55,0.13]);triangle([-1.2,0.18,0],[-0.7,0.18,0],[-0.89,0.32,0],[0.13,0.55,0.13]);triangle([-0.99,0.3,0],[-0.8,0.3,0],[-0.89,0.4,0],[0.13,0.55,0.13]);
-        var aPos=gl.getAttribLocation(program,"a_position"),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(aPos);
-        var aColor=gl.getAttribLocation(program,"a_color"),cBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(colors),gl.STATIC_DRAW);gl.vertexAttribPointer(aColor,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(aColor);
-        var aMov=gl.getAttribLocation(program,"a_movable"),mBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(movable),gl.STATIC_DRAW);gl.vertexAttribPointer(aMov,1,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(aMov);
-        var u_carshift=gl.getUniformLocation(program,"u_carshift");
-        function stepCar(delta) {
-          carShift += delta;
-          if (carShift > 1.8) carShift = -0.4;
-          else if (carShift < -0.4) carShift = 1.8;
+          // Vertex shader
+          var vertexShader = gl.createShader(gl.VERTEX_SHADER);
+          gl.shaderSource(vertexShader, document.getElementById("vertex-shader").text);
+          gl.compileShader(vertexShader);
+
+          // Fragment shader
+          var fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+          gl.shaderSource(fragmentShader, document.getElementById("fragment-shader").text);
+          gl.compileShader(fragmentShader);
+
+          // Create the program and use it
+          var program = gl.createProgram();
+          gl.attachShader(program, vertexShader);
+          gl.attachShader(program, fragmentShader);
+          gl.linkProgram(program);
+          gl.useProgram(program);
+
+          // Build the whole scene into the vertices / colors / movable arrays
+          buildScene();
+
+          // Position buffer
+          aPositionLoc = gl.getAttribLocation(program, "a_position");
+          var positionBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(aPositionLoc);
+          gl.vertexAttribPointer(aPositionLoc, 3, gl.FLOAT, false, 0, 0);
+
+          // Color buffer
+          aColorLoc = gl.getAttribLocation(program, "a_color");
+          var colorBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(colors), gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(aColorLoc);
+          gl.vertexAttribPointer(aColorLoc, 3, gl.FLOAT, false, 0, 0);
+
+          // Movable buffer: 1 for car vertices, 0 for everything else
+          aMovableLoc = gl.getAttribLocation(program, "a_movable");
+          var movableBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, movableBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(movable), gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(aMovableLoc);
+          gl.vertexAttribPointer(aMovableLoc, 1, gl.FLOAT, false, 0, 0);
+
+          // Car shift uniform
+          uCarshiftLoc = gl.getUniformLocation(program, "u_carshift");
+
           draw();
-        }
-        draw();
-        document.addEventListener("keydown", function(e){
-          if (e.key === "ArrowRight") { e.preventDefault(); stepCar(0.02); }
-          else if (e.key === "ArrowLeft") { e.preventDefault(); stepCar(-0.02); }
-        });
-        let holdTimer = null;
-        function bindHold(id, delta) {
-          const el = document.getElementById(id);
-          const start = () => { stepCar(delta); holdTimer = setInterval(() => stepCar(delta), 30); };
-          const stop = () => { clearInterval(holdTimer); holdTimer = null; };
-          el.addEventListener("mousedown", start);
-          el.addEventListener("touchstart", (e) => { e.preventDefault(); start(); }, { passive: false });
-          window.addEventListener("mouseup", stop);
-          window.addEventListener("touchend", stop);
-        }
-        bindHold("btnRight", 0.02);
-        bindHold("btnLeft", -0.02);
-        document.getElementById("btnReset").addEventListener("click", () => { carShift = 0.0; draw(); });
+          document.addEventListener("keydown", function (event) {
+              if (event.key === "ArrowRight") {
+                  event.preventDefault();
+                  stepCar(0.02);
+              } else if (event.key === "ArrowLeft") {
+                  event.preventDefault();
+                  stepCar(-0.02);
+              }
+          });
+
+          // Hold a drive button to keep the car moving
+          var holdTimer = null;
+          function bindHold(id, delta) {
+              var el = document.getElementById(id);
+              function start() {
+                  stepCar(delta);
+                  holdTimer = setInterval(function () { stepCar(delta); }, 30);
+              }
+              function stop() {
+                  clearInterval(holdTimer);
+                  holdTimer = null;
+              }
+              el.addEventListener("mousedown", start);
+              el.addEventListener("touchstart", function (event) {
+                  event.preventDefault();
+                  start();
+              }, { passive: false });
+              window.addEventListener("mouseup", stop);
+              window.addEventListener("touchend", stop);
+          }
+          bindHold("btnRight", 0.02);
+          bindHold("btnLeft", -0.02);
+          document.getElementById("btnReset").addEventListener("click", function () {
+              carShift = 0.0;
+              draw();
+          });
       }
+
+      function draw() {
+          // White background
+          gl.clearColor(1.0, 1.0, 1.0, 1.0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          // Send the car position to the vertex shader
+          gl.uniform1f(uCarshiftLoc, carShift);
+
+          // Draw every triangle of the scene
+          gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 3);
+      }
+
+      // Add one triangle. isCar = true marks its vertices as movable.
+      function triangle(p1, p2, p3, color, isCar) {
+          isCar = isCar || false;
+          vertices.push(p1[0], p1[1], p1[2]);
+          vertices.push(p2[0], p2[1], p2[2]);
+          vertices.push(p3[0], p3[1], p3[2]);
+          for (var i = 0; i < 3; i++) {
+              colors.push(color[0], color[1], color[2]);
+              movable.push(isCar ? 1 : 0);
+          }
+      }
+
+      // Add one rectangle made of two triangles.
+      function rectangle(x1, y1, x2, y2, color, isCar) {
+          isCar = isCar || false;
+          var a = [x1, y1, 0];
+          var b = [x2, y1, 0];
+          var c = [x2, y2, 0];
+          var d = [x1, y2, 0];
+          triangle(a, b, c, color, isCar);
+          triangle(a, c, d, color, isCar);
+      }
+
+      // Add a wheel: dark segments with a light segment every fifth one.
+      function circle(cx, cy, cz, r, segment, isCar) {
+          isCar = isCar || false;
+          for (var i = 0; i < segment; i++) {
+              var a1 = (i * 2 * Math.PI) / segment;
+              var a2 = ((i + 1) * 2 * Math.PI) / segment;
+              var color = (i % 5) ? [0.08, 0.08, 0.08] : [0.9, 0.9, 0.9];
+              triangle(
+                  [cx, cy, 0],
+                  [cx + r * Math.cos(a1), cy + r * Math.sin(a1), 0],
+                  [cx + r * Math.cos(a2), cy + r * Math.sin(a2), 0],
+                  color, isCar
+              );
+          }
+      }
+
+      // Add a solid circle of one color (sun, clouds, door knob).
+      function solidCircle(cx, cy, r, segment, color) {
+          for (var i = 0; i < segment; i++) {
+              var a1 = (i * 2 * Math.PI) / segment;
+              var a2 = ((i + 1) * 2 * Math.PI) / segment;
+              triangle(
+                  [cx, cy, 0],
+                  [cx + r * Math.cos(a1), cy + r * Math.sin(a1), 0],
+                  [cx + r * Math.cos(a2), cy + r * Math.sin(a2), 0],
+                  color
+              );
+          }
+      }
+
+      function buildScene() {
+          // Sky and grass
+          rectangle(-1, -0.3, 1, 1, [0.35, 0.7, 1]);
+          rectangle(-1, -1, 1, -0.3, [0.2, 0.65, 0.2]);
+
+          // Road and its dashed center line
+          rectangle(-1, -0.95, 1, -0.65, [0.25, 0.25, 0.27]);
+          for (var i = -0.9; i < 0.95; i += 0.3) {
+              rectangle(i, -0.8, i + 0.15, -0.75, [1, 1, 1]);
+          }
+
+          // Car body and cabin
+          rectangle(-0.8, -0.86, -0.4, -0.76, [0.9, 0.1, 0.1], true);
+          triangle([-0.76, -0.76, 0], [-0.46, -0.76, 0], [-0.52, -0.66, 0], [0.8, 0.08, 0.08], true);
+          triangle([-0.76, -0.76, 0], [-0.52, -0.66, 0], [-0.7, -0.66, 0], [1, 0.3, 0.25], true);
+
+          // Car windows and pillar
+          triangle([-0.72, -0.76, 0], [-0.5, -0.76, 0], [-0.54, -0.69, 0], [0.6, 0.85, 1], true);
+          triangle([-0.72, -0.76, 0], [-0.54, -0.69, 0], [-0.69, -0.69, 0], [0.85, 0.95, 1], true);
+          rectangle(-0.62, -0.76, -0.6, -0.69, [0.9, 0.1, 0.1], true);
+
+          // Wheels and headlight
+          circle(-0.72, -0.88, 0, 0.05, 20, true);
+          circle(-0.48, -0.88, 0, 0.05, 20, true);
+          rectangle(-0.42, -0.82, -0.39, -0.79, [1, 1, 0], true);
+
+          // House wall, roof and eaves
+          rectangle(0.3, -0.3, 0.8, 0.2, [0.9, 0.67, 0.46]);
+          triangle([0.23, 0.2, 0], [0.87, 0.2, 0], [0.55, 0.52, 0], [0.55, 0.17, 0.08]);
+          rectangle(0.23, 0.17, 0.87, 0.21, [0.32, 0.12, 0.07]);
+
+          // Left window
+          rectangle(0.36, -0.04, 0.48, 0.1, [0.3, 0.14, 0.08]);
+          rectangle(0.37, -0.03, 0.47, 0.09, [0.35, 0.78, 1]);
+          rectangle(0.415, -0.03, 0.425, 0.09, [0.3, 0.14, 0.08]);
+          rectangle(0.37, 0.025, 0.47, 0.035, [0.3, 0.14, 0.08]);
+
+          // Right window
+          rectangle(0.64, -0.04, 0.76, 0.1, [0.3, 0.14, 0.08]);
+          rectangle(0.65, -0.03, 0.75, 0.09, [0.35, 0.78, 1]);
+          rectangle(0.695, -0.03, 0.705, 0.09, [0.3, 0.14, 0.08]);
+          rectangle(0.65, 0.025, 0.75, 0.035, [0.3, 0.14, 0.08]);
+
+          // Door, knob and step
+          rectangle(0.49, -0.3, 0.63, -0.02, [0.3, 0.14, 0.08]);
+          rectangle(0.5, -0.3, 0.62, -0.03, [0.48, 0.23, 0.12]);
+          solidCircle(0.6, -0.17, 0.012, 20, [1, 0.85, 0.1]);
+          rectangle(0.28, -0.32, 0.82, -0.29, [0.48, 0.4, 0.32]);
+
+          // Sun and clouds
+          solidCircle(-0.8, 0.8, 0.25, 30, [1, 0.9, 0.1]);
+          solidCircle(-0.5, 0.7, 0.1, 20, [1, 1, 1]);
+          solidCircle(-0.4, 0.7, 0.1, 20, [1, 1, 1]);
+          solidCircle(-0.45, 0.75, 0.1, 20, [1, 1, 1]);
+          solidCircle(0.5, 0.6, 0.1, 20, [1, 1, 1]);
+          solidCircle(0.6, 0.6, 0.1, 20, [1, 1, 1]);
+          solidCircle(0.55, 0.65, 0.1, 20, [1, 1, 1]);
+
+          // Birds
+          triangle([-0.8, 0.65, 0], [-0.7, 0.55, 0], [-0.78, 0.6, 0], [0.15, 0.15, 0.15]);
+          triangle([-0.7, 0.55, 0], [-0.6, 0.65, 0], [-0.72, 0.6, 0], [0.15, 0.15, 0.15]);
+          triangle([-0.2, 0.8, 0], [-0.1, 0.7, 0], [-0.18, 0.75, 0], [0.15, 0.15, 0.15]);
+          triangle([-0.1, 0.7, 0], [0, 0.8, 0], [-0.12, 0.75, 0], [0.15, 0.15, 0.15]);
+
+          // Tree trunk and foliage
+          rectangle(-0.88, -0.3, -0.92, 0.1, [0.55, 0.27, 0.07]);
+          triangle([-1.2, 0, 0], [-0.7, 0, 0], [-0.89, 0.2, 0], [0.13, 0.55, 0.13]);
+          triangle([-1.2, 0.18, 0], [-0.7, 0.18, 0], [-0.89, 0.32, 0], [0.13, 0.55, 0.13]);
+          triangle([-0.99, 0.3, 0], [-0.8, 0.3, 0], [-0.89, 0.4, 0], [0.13, 0.55, 0.13]);
+      }
+
+      function stepCar(delta) {
+          carShift = carShift + delta;
+          if (carShift > 1.8) {
+              carShift = -0.4;
+          } else if (carShift < -0.4) {
+              carShift = 1.8;
+          }
+          draw();
+      }
+
+      init();
     </script>
+    <script src="../assets/site.js" defer></script>
   </body>
 </html>

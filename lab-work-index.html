@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Lab Documentation | Computer Graphics &amp; Animation</title>
-<meta name="description" content="Documentation for 8 WebGL coursework labs: shaders, buffers, uniforms, primitives, translation and animation — each with a live result and source view." />
+<meta name="description" content="Documentation for 8 WebGL coursework labs: shaders, buffers, uniforms, primitives, translation and animation — each with a live result and its complete code in lab format, ready to copy and run." />
 <meta name="theme-color" content="#060b14" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237bdcff'/%3E%3Cstop offset='100%25' stop-color='%23b88cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M32 14 L46 48 L39.5 48 L36.5 40 L27.5 40 L24.5 48 L18 48 Z M32 23 L29 35 L35 35 Z' fill='url(%23g)'/%3E%3C/svg%3E" type="image/svg+xml" />
 <style>
@@ -12,18 +12,9 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at top,rgba(123,220,255,.18),transparent 30%),radial-gradient(circle at bottom right,rgba(184,140,255,.14),transparent 25%),linear-gradient(180deg,var(--bg),var(--bg2));overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#031019;padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;z-index:50}
-.skip:focus{left:0}
 .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
-.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,9,16,.55);border-bottom:1px solid rgba(255,255,255,.06)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
-.brand-mark{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--violet));box-shadow:0 0 18px rgba(123,220,255,.9)}
-.nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.95rem}
-.nav a:hover{color:var(--text)}.nav a[aria-current="page"]{color:var(--primary)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-.menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:var(--text);background:rgba(255,255,255,.04);cursor:pointer;font-size:1.1rem}
-.section{padding:60px 0 80px}
+.section{padding:34px 0 80px}
 .section h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:0 0 16px}
 .section-label{color:var(--muted);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 .intro{color:var(--muted);max-width:720px;line-height:1.7;margin:0 0 26px}
@@ -46,97 +37,96 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .empty{display:none;color:var(--muted);border:1px dashed var(--border);border-radius:18px;padding:26px;text-align:center}
 .empty.show{display:block}
 .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;margin-top:30px}
-footer{padding:18px 0 42px;color:var(--muted);text-align:center}
-.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:10px}
-.footer-links a{color:var(--primary)}
-@media(max-width:620px){
-.nav{position:absolute;top:calc(100% + 10px);left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:4px;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(8,12,21,.96)}
-.nav.is-open{display:flex}.nav a{padding:12px;border-radius:10px}
-.menu-toggle{display:inline-flex}.lab-grid{grid-template-columns:1fr}
+@media(max-width:620px){.lab-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 30px}.guide-card{background:rgba(14,19,30,.72);border:1px solid var(--border);border-radius:18px;padding:20px}.guide-card h3{margin:0 0 8px;font-size:1.02rem;color:var(--text)}.guide-card p{margin:0;color:var(--muted);line-height:1.65;font-size:.93rem}.guide-card code{color:var(--accent)}@media(max-width:900px){.guide{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-<a class="skip" href="#labs">Skip to labs</a>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="index.html" aria-label="Computer Graphics home"><span class="brand-mark"></span><span>Computer Graphics</span></a>
-    <nav class="nav" id="main-navigation" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="index.html#experiences">Experiences</a>
-      <a href="index.html#lab-work">Lab Work</a>
-      <a href="about-the-author.html">About the Author</a>
-      <a href="lab-work-index.html" aria-current="page">Lab Documentation</a>
-      <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">☰</button>
-  </div>
-</header>
+<a class="site-skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-header-inner">
+<a class="site-brand" href="index.html" aria-label="Computer Graphics and Animation home"><span class="site-brand-mark" aria-hidden="true"></span><span>Computer Graphics<small>and Animation · WebGL Lab</small></span></a>
+<button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="index.html#experiences">Experiences</a>
+<a href="index.html#lab-work">Lab Work</a>
+<a href="lab-work-index.html" aria-current="page">Documentation</a>
+<a href="about-the-author.html">About</a>
+<a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav></div></header>
+<nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Lab Documentation</span></nav>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="section" id="labs">
     <p class="section-label">Coursework collection</p>
     <h2>Lab Work Documentation</h2>
-    <p class="intro">Each lab below explains the concepts explored and links to the live result and its source view. Search by concept — try “uniform”, “shader” or “keyboard”.</p>
+    <p class="intro">Each lab below explains the concepts explored and links to the live result and to its complete code. Search by concept — try “uniform”, “shader”, “keyboard” or “code”.</p>
+    <div class="guide" aria-label="How to use the lab documentation">
+      <div class="guide-card"><h3>Run a lab</h3><p>Open any lab with <strong>Open live lab</strong> — it runs straight in your browser, nothing to install. Use the header to jump between Home, Experiences, Lab Work and Documentation, and the breadcrumb or previous/next links on each lab page to move through the labs in order.</p></div>
+      <div class="guide-card"><h3>Read the code, in lab format</h3><p>Every lab page shows the <strong>complete code in the format used in class</strong>: vertex and fragment shaders in their own <code>&lt;script&gt;</code> blocks, then <code>init()</code> to set up the canvas, shaders and buffers, and <code>draw()</code> to render. <strong>View lab code</strong> jumps straight to it — copy the whole block into one <code>.html</code> file and it runs as-is.</p></div>
+      <div class="guide-card"><h3>Controls</h3><p>Interactive labs say how they respond on the page itself: some move with the <code>←</code> <code>→</code> arrow keys or on-screen buttons, some change colour when you click the canvas, and some animate on their own and reverse at the boundary. Static labs simply render once.</p></div>
+    </div>
     <input class="search" id="lab-search" type="search" placeholder="Search labs by name or concept…" aria-label="Search labs" />
     <p class="empty" id="empty-state">No lab matches that search — try “triangle” or “uniform”.</p>
 
     <div class="lab-grid">
-      <article class="lab-card" data-search="static triangle shaders buffers primitive red pink">
+      <article class="lab-card" data-search="static triangle shaders buffers primitive red pink code lab format copy">
         <h3>Lab 01 · Static Triangle</h3>
         <p>First WebGL exercise introducing vertex and fragment shaders, vertex buffers, and primitive rendering by drawing a static red triangle on a soft pink canvas.</p>
         <div class="concepts"><span>Vertex shader</span><span>Fragment shader</span><span>Buffers</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_01.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_01.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_01.html">Open live lab →</a><a class="lab-link source" href="Lab_work/lab_01.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="moving triangle translation uniform u_shift keyboard click wrapping">
+      <article class="lab-card" data-search="moving triangle translation uniform u_shift keyboard click wrapping code lab format copy">
         <h3>Lab 02 · Moving Triangle</h3>
         <p>Demonstrates triangle translation across the canvas using a vertex shader uniform (<code>u_shift</code>) with click, keyboard (← →), and button controls plus edge wrapping.</p>
         <div class="concepts"><span>Uniforms</span><span>Translation</span><span>Keyboard</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02.html">Open live lab →</a><a class="lab-link source" href="Lab_work/lab_02.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="practice 01 triangle color fragment uniform u_fragcolor click red green">
+      <article class="lab-card" data-search="practice 01 triangle color fragment uniform u_fragcolor click red green code lab format copy">
         <h3>Lab 02 · Practice Problem 01 (Triangle Color)</h3>
         <p>Draws a triangle in WebGL and uses a fragment shader uniform (<code>u_FragColor</code>) to toggle the triangle color between red and green on every mouse click.</p>
         <div class="concepts"><span>Fragment uniform</span><span>Click events</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_01.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_01.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_01.html">Open live lab →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_01.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="practice 02 canvas color background quad blue triangle click">
+      <article class="lab-card" data-search="practice 02 canvas color background quad blue triangle click code lab format copy">
         <h3>Lab 02 · Practice Problem 02 (Canvas Color)</h3>
         <p>Uses a full-screen quad (two triangles) as a custom background behind a blue triangle, toggling the background color between red and green on canvas click.</p>
         <div class="concepts"><span>Background quad</span><span>Layering</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_02.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_02.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_02.html">Open live lab →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_02.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="practice 03 forward backward motion boundary reverse u_shift">
+      <article class="lab-card" data-search="practice 03 forward backward motion boundary reverse u_shift code lab format copy">
         <h3>Lab 02 · Practice Problem 03 (Forward &amp; Backward)</h3>
         <p>Translates a red triangle horizontally using <code>u_shift</code> and reverses its direction automatically when it hits either boundary (<code>0.0</code> to <code>1.5</code>).</p>
         <div class="concepts"><span>Animation loop</span><span>Boundaries</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_03.html">View Result →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_03.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/lab_02_practice_problem_03.html">Open live lab →</a><a class="lab-link source" href="Lab_work/lab_02_practice_problem_03.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="assignment 01 fish shape triangles composition geometry">
+      <article class="lab-card" data-search="assignment 01 fish shape triangles composition geometry code lab format copy">
         <h3>Assignment 01 · Fish Shape</h3>
         <p>Compose a recognizable fish using multiple triangles. Practices combining primitives to form complex geometry in WebGL, using a single color shader.</p>
         <div class="concepts"><span>Composition</span><span>Geometry</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/assignment_01.html">View Result →</a><a class="lab-link source" href="Lab_work/assignment_01.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/assignment_01.html">Open live lab →</a><a class="lab-link source" href="Lab_work/assignment_01.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="assignment 02 running car keyboard arrows animation per-vertex colors">
+      <article class="lab-card" data-search="assignment 02 running car keyboard arrows animation per-vertex colors code lab format copy">
         <h3>Assignment 02 · Running Car (2D)</h3>
         <p>An animated 2D car built from triangles, rectangles, and circles. Keyboard arrows (← →) or on-screen controls move the car left/right with wrapping; demonstrates attribute-based vertex animation and per-vertex colors.</p>
         <div class="concepts"><span>Attributes</span><span>Per-vertex color</span><span>Keyboard</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/assignment_02.html">View Result →</a><a class="lab-link source" href="Lab_work/assignment_02.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/assignment_02.html">Open live lab →</a><a class="lab-link source" href="Lab_work/assignment_02.html#code">View lab code →</a></div>
       </article>
 
-      <article class="lab-card" data-search="lab test 01 house rectangles line_loop primitives pink">
+      <article class="lab-card" data-search="lab test 01 house rectangles line_loop primitives pink code lab format copy">
         <h3>Lab Test 01 · House</h3>
         <p>Draw a house-like structure using filled rectangles and an outlined triangle roof. Canvas background is set to a pink tone; demonstrates use of TRIANGLES and LINE_LOOP primitives.</p>
         <div class="concepts"><span>TRIANGLES</span><span>LINE_LOOP</span></div>
-        <div class="lab-links"><a class="lab-link" href="Lab_work/Lab_test_01.html">View Result →</a><a class="lab-link source" href="Lab_work/Lab_test_01.html#code">View Source →</a></div>
+        <div class="lab-links"><a class="lab-link" href="Lab_work/Lab_test_01.html">Open live lab →</a><a class="lab-link source" href="Lab_work/Lab_test_01.html#code">View lab code →</a></div>
       </article>
     </div>
 
@@ -144,33 +134,14 @@ footer{padding:18px 0 42px;color:var(--muted);text-align:center}
   </section>
 </main>
 
-<footer>
-  <div>© 2026 Computer Graphics and Animation · Built by Abid Hasan</div>
-  <div class="footer-links">
-    <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-    <a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">My Portfolio</a>
-    <a href="about-the-author.html">About the Author</a>
-  </div>
-</footer>
+<footer class="site-footer"><div class="site-footer-inner">
+<div><h2>Computer Graphics and Animation</h2><p>Interactive WebGL labs and space experiences by Abid Hasan — shaders, buffers, primitives and motion, running live in the browser.</p></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="index.html">Home</a><a href="index.html#experiences">Experiences</a><a href="index.html#lab-work">Lab Work</a><a href="about-the-author.html">About the Author</a></nav>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="lab-work-index.html">Lab Documentation</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Abid Hasan portfolio</a></nav>
+</div><div class="site-footer-bottom"><span>© <span data-year>2027</span> Computer Graphics and Animation</span><span>Built with plain HTML, CSS and WebGL — no build step.</span></div></footer>
 
 <script>
 (function () {
-  var toggle = document.querySelector(".menu-toggle");
-  var nav = document.querySelector(".nav");
-  function setNav(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    nav.classList.toggle("is-open", open);
-  }
-  toggle.addEventListener("click", function () {
-    setNav(toggle.getAttribute("aria-expanded") !== "true");
-  });
-  nav.addEventListener("click", function (event) {
-    if (event.target.closest("a")) setNav(false);
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") setNav(false);
-  });
 
   var search = document.getElementById("lab-search");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".lab-card"));
@@ -188,5 +159,6 @@ footer{padding:18px 0 42px;color:var(--muted);text-align:center}
   });
 })();
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

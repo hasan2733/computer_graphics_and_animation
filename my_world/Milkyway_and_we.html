@@ -7,37 +7,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237bdcff'/%3E%3Cstop offset='100%25' stop-color='%23b88cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080e1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M32 14 L46 48 L39.5 48 L36.5 40 L27.5 40 L24.5 48 L18 48 Z M32 23 L29 35 L35 35 Z' fill='url(%23g)'/%3E%3C/svg%3E" type="image/svg+xml">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, Arial, sans-serif; color: #fff; }
-  .top-back {
-    position: fixed;
-    top: 18px;
-    left: 18px;
-    z-index: 30;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 12px;
-    border-radius: 999px;
-    background: rgba(10, 14, 28, 0.6);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: #fff;
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    backdrop-filter: blur(8px);
-  }
-  .top-back:hover {
-    border-color: #7bdcff;
-    color: #7bdcff;
-  }
-  /* Floating nav */
-  .floatnav { position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:30; display:flex; align-items:center; gap:2px; padding:6px 10px; border-radius:999px; background:rgba(10,14,28,0.78); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(14px); }
-  .floatnav a { display:inline-flex; align-items:center; padding:5px 11px; border-radius:999px; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.55); text-decoration:none; transition:color 0.2s,background 0.2s; white-space:nowrap; }
-  .floatnav a:hover { color:#fff; background:rgba(255,255,255,0.08); } .floatnav a.active { color:#7bdcff; }
-  .floatnav .sep { width:1px; height:14px; background:rgba(255,255,255,0.12); margin:0 2px; }
-  .footbar { position:fixed; bottom:0; left:0; right:0; z-index:30; display:flex; align-items:center; justify-content:center; gap:20px; padding:7px 20px; background:rgba(5,8,18,0.82); border-top:1px solid rgba(255,255,255,0.07); backdrop-filter:blur(10px); font-size:11px; color:rgba(255,255,255,0.4); pointer-events:auto; }
-  .footbar a { color:#7bdcff; text-decoration:none; transition:opacity 0.2s; } .footbar a:hover { opacity:0.7; }
-  @media (max-width:600px) { .floatnav { display:none; } }
   canvas { display: block; }
   #title { position: fixed; top: 12px; left: 16px; font-size: 14px; opacity: .9; pointer-events: none; }
   #title small { display: block; opacity: .6; margin-top: 2px; }
@@ -54,32 +23,25 @@
   #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; font-size: 16px; z-index: 10; }
   @media (max-width: 600px) { #info { display: none; } }
 </style>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* Shell overlay clearance on phones: controls drop below the title */
+  @media (max-width: 640px) {
+    body.site-shell-overlay #controls { top: 140px !important; right: 12px; }
+    body.site-shell-overlay #title { max-width: calc(100vw - 36px); }
+    body.site-shell-overlay #panel { max-height: 30vh; overflow-y: auto; }
+  }
+</style>
 </head>
-<body>
-<a class="top-back" href="../index.html">← Home</a>
-
-<!-- Floating nav -->
-<nav class="floatnav" aria-label="Site navigation">
-  <a href="../index.html">Home</a>
-  <span class="sep"></span>
-  <a href="./blackhole.html">Black Hole</a>
-  <span class="sep"></span>
-  <a href="./solar_system.html">Solar System</a>
-  <span class="sep"></span>
-  <a href="./Milkyway_and_we.html" class="active">Milky Way</a>
-  <span class="sep"></span>
-  <a href="./planet_lab.html">Planet Lab</a>
-  <span class="sep"></span>
-  <a href="../about-the-author.html">About</a>
-</nav>
-
-<!-- Footer bar -->
-<div class="footbar">
-  <span>© 2026 Computer Graphics &amp; Animation</span>
-  <a href="../index.html">Home</a>
-  <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">GitHub</a>
-  <a href="../about-the-author.html">About the Author</a>
-</div>
+<body class="site-shell-overlay">
+<a class="site-skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-header-inner">
+<a class="site-brand" href="../index.html" aria-label="Computer Graphics and Animation home"><span class="site-brand-mark" aria-hidden="true"></span><span>Computer Graphics<small>and Animation · WebGL Lab</small></span></a>
+<button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<a href="../index.html">Home</a><a href="../index.html#experiences" aria-current="page">Experiences</a><a href="../index.html#lab-work">Lab Work</a><a href="../lab-work-index.html">Documentation</a><a href="../about-the-author.html">About</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav></div></header>
+<main id="main">
 <div id="loading">Creating the galaxy...</div>
 <div id="title">Solar System in the Milky Way – WebGL<small>Drag: rotate · Scroll/pinch: zoom · Buttons: change view</small></div>
 <div id="info">
@@ -100,7 +62,15 @@
 </div>
 <div id="panel"></div>
 
+</main>
+<footer class="site-footer"><div class="site-footer-inner">
+<div><h2>Computer Graphics and Animation</h2><p>Interactive WebGL labs and space experiences by Abid Hasan — shaders, buffers, primitives and motion, running live in the browser.</p></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="../index.html">Home</a><a href="../index.html#experiences">Experiences</a><a href="../index.html#lab-work">Lab Work</a><a href="../about-the-author.html">About the Author</a></nav>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="../lab-work-index.html">Lab Documentation</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Abid Hasan portfolio</a></nav>
+</div><div class="site-footer-bottom"><span>© <span data-year>2027</span> Computer Graphics and Animation</span><span>Built with plain HTML, CSS and WebGL — no build step.</span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');</script>
+<script>if(!window.THREE){document.getElementById('loading').textContent='Three.js failed to load. Please check your connection and reload.';}</script>
 <script>
 (function () {
   function hash(x, y, z) {
@@ -628,5 +598,6 @@
   }, 30);
 })();
 </script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

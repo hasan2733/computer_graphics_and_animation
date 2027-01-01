@@ -16,17 +16,8 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at top,rgba(123,220,255,.18),transparent 30%),radial-gradient(circle at bottom right,rgba(184,140,255,.14),transparent 25%),linear-gradient(180deg,var(--bg),var(--bg2));overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#031019;padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;z-index:50}
-.skip:focus{left:0}
 .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
-.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,9,16,.55);border-bottom:1px solid rgba(255,255,255,.06)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
-.brand-mark{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--violet));box-shadow:0 0 18px rgba(123,220,255,.9)}
-.nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.95rem}
-.nav a:hover{color:var(--text)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-.menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:var(--text);background:rgba(255,255,255,.04);cursor:pointer;font-size:1.1rem}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding:74px 0 48px}
 .eyebrow{display:inline-block;padding:8px 12px;border-radius:999px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);background:rgba(123,220,255,.12);border:1px solid rgba(123,220,255,.22)}
 h1{margin:20px 0 14px;font-size:clamp(2.8rem,5vw,5rem);line-height:.96;letter-spacing:-.06em}
@@ -71,41 +62,33 @@ h1{margin:20px 0 14px;font-size:clamp(2.8rem,5vw,5rem);line-height:.96;letter-sp
 .card[hidden]{display:none}
 .empty{display:none;color:var(--muted);border:1px dashed var(--border);border-radius:18px;padding:26px;text-align:center}
 .empty.show{display:block}
-footer{padding:18px 0 42px;color:var(--muted);text-align:center}
-.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:10px}
-.footer-links a{color:var(--primary)}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:54px}.cards{grid-template-columns:1fr}}
-@media(max-width:620px){
-.nav{position:absolute;top:calc(100% + 10px);left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:4px;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(8,12,21,.96)}
-.nav.is-open{display:flex}.nav a{padding:12px;border-radius:10px}
-.menu-toggle{display:inline-flex}.btn{width:100%}.actions{flex-direction:column}
+@media(max-width:620px){.btn{width:100%}.actions{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-<a class="skip" href="#experiences">Skip to experiences</a>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="#about" aria-label="Computer Graphics home"><span class="brand-mark"></span><span>Computer Graphics</span></a>
-    <nav class="nav" id="main-navigation" aria-label="Main navigation">
-      <a href="#about">Home</a>
-      <a href="#experiences">Experiences</a>
-      <a href="#lab-work">Lab Work</a>
-      <a href="about-the-author.html">About the Author</a>
-      <a href="lab-work-index.html">Lab Documentation</a>
-      <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">☰</button>
-  </div>
-</header>
+<a class="site-skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-header-inner">
+<a class="site-brand" href="index.html" aria-label="Computer Graphics and Animation home"><span class="site-brand-mark" aria-hidden="true"></span><span>Computer Graphics<small>and Animation · WebGL Lab</small></span></a>
+<button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<a href="index.html" aria-current="page">Home</a>
+<a href="index.html#experiences">Experiences</a>
+<a href="index.html#lab-work">Lab Work</a>
+<a href="lab-work-index.html">Documentation</a>
+<a href="about-the-author.html">About</a>
+<a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav></div></header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="hero" id="about">
     <div>
       <span class="eyebrow">Interactive visual experiments</span>
       <h1>Explore a black hole in motion.</h1>
-      <p class="lead">A cinematic collection of computer graphics and animation studies — real-time WebGL space simulations beside the coursework labs that built the fundamentals: shaders, buffers, primitives and motion.</p>
+      <p class="lead">A cinematic collection of computer graphics and animation studies — real-time WebGL space simulations beside the coursework labs that built the fundamentals: shaders, buffers, primitives and motion. Every lab page also shows its complete code in the same format used in class — shader blocks, <code>init()</code> and <code>draw()</code> — ready to copy into one HTML file and run.</p>
       <div class="actions">
         <a class="btn btn-primary" href="./my_world/blackhole.html">Launch experience</a>
         <a class="btn btn-secondary" href="./my_world/planet_lab.html">Open Planetary Lab</a>
@@ -222,35 +205,14 @@ footer{padding:18px 0 42px;color:var(--muted);text-align:center}
   </section>
 </main>
 
-<footer>
-  <div>© 2026 Computer Graphics and Animation · Built by Abid Hasan</div>
-  <div class="footer-links">
-    <a href="#about">Back to top ↑</a>
-    <a href="lab-work-index.html">Lab Documentation</a>
-    <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-    <a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">My Portfolio</a>
-    <a href="about-the-author.html">About the Author</a>
-  </div>
-</footer>
+<footer class="site-footer"><div class="site-footer-inner">
+<div><h2>Computer Graphics and Animation</h2><p>Interactive WebGL labs and space experiences by Abid Hasan — shaders, buffers, primitives and motion, running live in the browser.</p></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="index.html">Home</a><a href="index.html#experiences">Experiences</a><a href="index.html#lab-work">Lab Work</a><a href="about-the-author.html">About the Author</a></nav>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="lab-work-index.html">Lab Documentation</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Abid Hasan portfolio</a></nav>
+</div><div class="site-footer-bottom"><span>© <span data-year>2027</span> Computer Graphics and Animation</span><span>Built with plain HTML, CSS and WebGL — no build step.</span></div></footer>
 
 <script>
 (function () {
-  var toggle = document.querySelector(".menu-toggle");
-  var nav = document.querySelector(".nav");
-  function setNav(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    nav.classList.toggle("is-open", open);
-  }
-  toggle.addEventListener("click", function () {
-    setNav(toggle.getAttribute("aria-expanded") !== "true");
-  });
-  nav.addEventListener("click", function (event) {
-    if (event.target.closest("a")) setNav(false);
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") setNav(false);
-  });
 
   var search = document.getElementById("card-search");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
@@ -284,5 +246,6 @@ footer{padding:18px 0 42px;color:var(--muted);text-align:center}
   });
 })();
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

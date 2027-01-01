@@ -47,38 +47,7 @@
       }
       a { color: inherit; text-decoration: none; }
       .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
-      .topbar {
-        position: sticky; top: 0; z-index: 10;
-        backdrop-filter: blur(12px);
-        background: rgba(5, 9, 16, 0.45);
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-      }
-      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
-      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; }
-      .brand-mark { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 0 18px rgba(123, 220, 255, 0.9); flex-shrink: 0; }
-      .nav { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 0.95rem; }
-      .nav a { transition: color 0.2s ease; }
-      .nav a:hover { color: var(--text); }
-      .nav a[aria-current="page"] { color: var(--primary); }
-      .nav a:focus-visible, .menu-toggle:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-      .menu-toggle {
-        display: none; align-items: center; justify-content: center;
-        width: 42px; height: 42px; padding: 0;
-        border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
-        color: var(--text); background: rgba(255,255,255,0.04); cursor: pointer;
-      }
-      .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
-        display: block; width: 18px; height: 2px; border-radius: 2px;
-        background: currentColor; transition: transform 0.2s ease, opacity 0.2s ease;
-      }
-      .menu-toggle span { position: relative; }
-      .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
-      .menu-toggle span::before { transform: translateY(-6px); }
-      .menu-toggle span::after { transform: translateY(6px); }
-      .menu-toggle[aria-expanded="true"] span { background: transparent; }
-      .menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
-      .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
-
+      button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
       .page-main {
         flex: 1;
         display: flex;
@@ -217,48 +186,38 @@
         color: #d7e6ff;
       }
 
-      footer {
-        padding: 18px 0 32px;
-        color: var(--muted);
-        text-align: center;
-        font-size: 0.9rem;
-        border-top: 1px solid rgba(255,255,255,0.06);
-      }
-      .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
-      .footer-links a { color: var(--primary); transition: color 0.2s; }
-      .footer-links a:hover { color: #d6f0ff; }
-      @media (max-width: 620px) {
-        .nav { position: absolute; top: calc(100% + 10px); left: 16px; right: 16px; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(8,12,21,0.96); box-shadow: 0 18px 40px rgba(0,0,0,0.3); z-index: 20; }
-        .nav.is-open { display: flex; }
-        .nav a { padding: 12px; border-radius: 10px; }
-        .nav a:hover { background: rgba(255,255,255,0.06); }
-        .topbar-inner { position: relative; }
-        .menu-toggle { display: inline-flex; }
-      }
     </style>
+    <link rel="stylesheet" href="../assets/site.css">
+    <!-- Vertex shader -->
+    <script id="vertex-shader" type="x-shader/x-vertex">
+        attribute vec3 a_Position;
+
+        void main() {
+            gl_Position = vec4(a_Position, 1.0);
+        }
+    </script>
+
+    <!-- Fragment shader -->
+    <script id="fragment-shader" type="x-shader/x-fragment">
+        precision mediump float;
+        uniform vec3 u_FragColor;
+
+        void main() {
+            gl_FragColor = vec4(u_FragColor, 1.0);
+        }
+    </script>
   </head>
   <body>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <a class="brand" href="../index.html" aria-label="Computer Graphics home">
-          <span class="brand-mark"></span>
-          <span>Computer Graphics</span>
-        </a>
-        <nav class="nav" id="main-navigation" aria-label="Main navigation">
-          <a href="../index.html">Home</a>
-          <a href="../index.html#experiences">Experiences</a>
-          <a href="../index.html#lab-work">Lab Work</a>
-          <a href="../about-the-author.html">About the Author</a>
-          <a href="../lab-work-index.html" aria-current="page">Lab Documentation</a>
-          <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">GitHub</a>
-        </nav>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
-          <span></span>
-        </button>
-      </div>
-    </header>
+    <a class="site-skip" href="#main">Skip to lab</a>
+    <header class="site-header"><div class="site-header-inner">
+    <a class="site-brand" href="../index.html" aria-label="Computer Graphics and Animation home"><span class="site-brand-mark" aria-hidden="true"></span><span>Computer Graphics<small>and Animation · WebGL Lab</small></span></a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a href="../index.html">Home</a><a href="../index.html#experiences">Experiences</a><a href="../index.html#lab-work" aria-current="page">Lab Work</a><a href="../lab-work-index.html">Documentation</a><a href="../about-the-author.html">About</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav></div></header>
+    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../lab-work-index.html">Lab Work</a><span aria-hidden="true">/</span><span aria-current="page">Practice 02 · Canvas Color</span></nav>
 
-    <main class="page-main">
+    <main class="page-main" id="main">
       <div class="page-info">
         <span class="eyebrow">Lab 02 · Practice Problem 02</span>
         <h1>Change Canvas Color</h1>
@@ -275,131 +234,241 @@
 
       <details class="code-card" id="code">
         <summary>
-          <span>View Short WebGL Code</span>
+          <span>View Lab Code</span>
           <span style="font-size:0.8rem;color:var(--muted);">Click to expand / collapse</span>
         </summary>
         <div class="code-head-actions">
-          <span>Minimal WebGL implementation</span>
-          <button class="copy-btn" type="button" id="copyCodeBtn">Copy Code</button>
+          <span>Complete code in lab format — copy it into one .html file and open it</span>
+          <button class="copy-btn" type="button" data-copy-target="shortCodeBlock">Copy Code</button>
         </div>
-        <pre><code id="shortCodeBlock">&lt;canvas id=&quot;changecanvas&quot; width=&quot;640&quot; height=&quot;480&quot;&gt;&lt;/canvas&gt;
-&lt;script&gt;
-  var canvas = document.getElementById(&quot;changecanvas&quot;);
-  var gl = canvas.getContext(&quot;webgl&quot;);
-  var vSrc = `attribute vec3 a_Position; void main() { gl_Position = vec4(a_Position, 1.0); }`;
-  var fSrc = `precision mediump float; uniform vec3 u_FragColor; void main() { gl_FragColor = vec4(u_FragColor, 1.0); }`;
+        <pre><code id="shortCodeBlock">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Lab 02 Practice 02 · Change Canvas Color&lt;/title&gt;
 
-  var vsh = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vsh, vSrc); gl.compileShader(vsh);
-  var fsh = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fsh, fSrc); gl.compileShader(fsh);
-  var prog = gl.createProgram(); gl.attachShader(prog, vsh); gl.attachShader(prog, fsh);
-  gl.linkProgram(prog); gl.useProgram(prog);
+    &lt;!-- Vertex shader --&gt;
+    &lt;script id="vertex-shader" type="x-shader/x-vertex"&gt;
+        attribute vec3 a_Position;
 
-  var loc = gl.getAttribLocation(prog, &quot;a_Position&quot;);
-  var uColor = gl.getUniformLocation(prog, &quot;u_FragColor&quot;);
-  var vertices = new Float32Array([
-    -1, 1, 0,  -1, -1, 0,  1, -1, 0,   // background tri 1
-     1,-1, 0,   1,  1, 0, -1,  1, 0,   // background tri 2
-     0, 0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0 // foreground triangle
-  ]);
-  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-  gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(loc);
+        void main() {
+            gl_Position = vec4(a_Position, 1.0);
+        }
+    &lt;/script&gt;
 
-  var bgColor = [1.0, 0.0, 0.0], isRed = true;
-  function draw() {
-    gl.uniform3fv(uColor, bgColor); gl.drawArrays(gl.TRIANGLES, 0, 6);
-    gl.uniform3fv(uColor, [0.0, 0.0, 1.0]); gl.drawArrays(gl.TRIANGLES, 6, 3);
-  }
-  draw();
-  canvas.onmousedown = function () {
-    bgColor = isRed ? [0.0, 1.0, 0.0] : [1.0, 0.0, 0.0];
-    isRed = !isRed; draw();
-  };
-&lt;/script&gt;</code></pre>
+    &lt;!-- Fragment shader --&gt;
+    &lt;script id="fragment-shader" type="x-shader/x-fragment"&gt;
+        precision mediump float;
+        uniform vec3 u_FragColor;
+
+        void main() {
+            gl_FragColor = vec4(u_FragColor, 1.0);
+        }
+    &lt;/script&gt;
+
+    &lt;script&gt;
+        var gl;
+        var aPositionLoc;
+        var uFragColorLoc;
+        var bgColor = [1.0, 0.0, 0.0];
+        var isRed = true;
+
+        function init() {
+            // Get the canvas and the WebGL context
+            var canvas = document.getElementById("changecanvas");
+            gl = canvas.getContext("webgl");
+            if (!gl) {
+                alert("WebGL is not supported.");
+                return;
+            }
+
+            // Vertex shader
+            var vertexShader = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vertexShader, document.getElementById("vertex-shader").text);
+            gl.compileShader(vertexShader);
+
+            // Fragment shader
+            var fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fragmentShader, document.getElementById("fragment-shader").text);
+            gl.compileShader(fragmentShader);
+
+            // Create the program and use it
+            var program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            // Get the locations of the attributes and uniforms
+            aPositionLoc = gl.getAttribLocation(program, "a_Position");
+            uFragColorLoc = gl.getUniformLocation(program, "u_FragColor");
+
+            // Vertex coordinates
+            var vertices = new Float32Array([
+                // Background, triangle 1
+                -1.0, 1.0, 0.0,
+                -1.0, -1.0, 0.0,
+                1.0, -1.0, 0.0,
+                // Background, triangle 2
+                1.0, -1.0, 0.0,
+                1.0, 1.0, 0.0,
+                -1.0, 1.0, 0.0,
+                // Foreground triangle
+                0.0, 0.5, 0.0,
+                -0.5, -0.5, 0.0,
+                0.5, -0.5, 0.0
+            ]);
+
+            // Create a buffer and put the vertices in it
+            var buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            // Connect the buffer to the attribute
+            gl.enableVertexAttribArray(aPositionLoc);
+            gl.vertexAttribPointer(aPositionLoc, 3, gl.FLOAT, false, 0, 0);
+
+            draw();
+            // Click the canvas or press Space to change the background
+            canvas.onmousedown = toggleBg;
+            document.onkeydown = function (event) {
+                if (event.code === "Space") {
+                    event.preventDefault();
+                    toggleBg();
+                }
+            };
+        }
+
+        function draw() {
+            // Draw the full-screen background quad
+            gl.uniform3fv(uFragColorLoc, bgColor);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+            // Draw the blue triangle on top of it
+            gl.uniform3fv(uFragColorLoc, [0.0, 0.0, 1.0]);
+            gl.drawArrays(gl.TRIANGLES, 6, 3);
+        }
+
+        function toggleBg() {
+            if (isRed) {
+                bgColor = [0.0, 1.0, 0.0];
+            } else {
+                bgColor = [1.0, 0.0, 0.0];
+            }
+            isRed = !isRed;
+            draw();
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body onload="init()"&gt;
+    &lt;canvas id="changecanvas" width="640" height="480"&gt;&lt;/canvas&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
       </details>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div>© 2026 Computer Graphics and Animation</div>
-        <div class="footer-links">
-          <a href="../index.html">← Back to Home</a>
-          <a href="../lab-work-index.html">Lab Documentation</a>
-          <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">View on GitHub</a>
-          <a href="../about-the-author.html">About the Author</a>
-        </div>
-      </div>
-    </footer>
+    <nav class="site-pager" aria-label="More labs"><a href="lab_02_practice_problem_01.html"><small>Previous lab</small>Practice 01 · Triangle Color</a><a class="next" href="lab_02_practice_problem_03.html"><small>Next lab</small>Practice 03 · Forward &amp; Backward</a></nav>
+    <footer class="site-footer"><div class="site-footer-inner">
+    <div><h2>Computer Graphics and Animation</h2><p>Interactive WebGL labs and space experiences by Abid Hasan — shaders, buffers, primitives and motion, running live in the browser.</p></div>
+    <nav aria-label="Explore"><h2>Explore</h2><a href="../index.html">Home</a><a href="../index.html#experiences">Experiences</a><a href="../index.html#lab-work">Lab Work</a><a href="../about-the-author.html">About the Author</a></nav>
+    <nav aria-label="Documentation"><h2>Documentation</h2><a href="../lab-work-index.html">Lab Documentation</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Abid Hasan portfolio</a></nav>
+    </div><div class="site-footer-bottom"><span>© <span data-year>2027</span> Computer Graphics and Animation</span><span>Built with plain HTML, CSS and WebGL — no build step.</span></div></footer>
 
     <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector(".nav");
-      menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-        nav.classList.toggle("is-open", !isOpen);
-      });
-      nav.addEventListener("click", (e) => {
-        if (e.target.matches("a")) {
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open navigation");
-          nav.classList.remove("is-open");
-        }
-      });
+      var gl;
+      var aPositionLoc;
+      var uFragColorLoc;
+      var bgColor = [1.0, 0.0, 0.0];
+      var isRed = true;
 
-      const codeDetails = document.getElementById("code");
-      if (window.location.hash === "#code") {
-        codeDetails.open = true;
+      function init() {
+          // Get the canvas and the WebGL context
+          var canvas = document.getElementById("changecanvas");
+          gl = canvas.getContext("webgl");
+          if (!gl) {
+              canvas.insertAdjacentHTML("afterend", '<p style="color:#ff6b6b;">WebGL is not supported.</p>');
+              return;
+          }
+
+          // Vertex shader
+          var vertexShader = gl.createShader(gl.VERTEX_SHADER);
+          gl.shaderSource(vertexShader, document.getElementById("vertex-shader").text);
+          gl.compileShader(vertexShader);
+
+          // Fragment shader
+          var fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+          gl.shaderSource(fragmentShader, document.getElementById("fragment-shader").text);
+          gl.compileShader(fragmentShader);
+
+          // Create the program and use it
+          var program = gl.createProgram();
+          gl.attachShader(program, vertexShader);
+          gl.attachShader(program, fragmentShader);
+          gl.linkProgram(program);
+          gl.useProgram(program);
+
+          // Get the locations of the attributes and uniforms
+          aPositionLoc = gl.getAttribLocation(program, "a_Position");
+          uFragColorLoc = gl.getUniformLocation(program, "u_FragColor");
+
+          // Vertex coordinates
+          var vertices = new Float32Array([
+              // Background, triangle 1
+              -1.0, 1.0, 0.0,
+              -1.0, -1.0, 0.0,
+              1.0, -1.0, 0.0,
+              // Background, triangle 2
+              1.0, -1.0, 0.0,
+              1.0, 1.0, 0.0,
+              -1.0, 1.0, 0.0,
+              // Foreground triangle
+              0.0, 0.5, 0.0,
+              -0.5, -0.5, 0.0,
+              0.5, -0.5, 0.0
+          ]);
+
+          // Create a buffer and put the vertices in it
+          var buffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+          // Connect the buffer to the attribute
+          gl.enableVertexAttribArray(aPositionLoc);
+          gl.vertexAttribPointer(aPositionLoc, 3, gl.FLOAT, false, 0, 0);
+
+          draw();
+          canvas.addEventListener("mousedown", toggleBg);
+          document.getElementById("btnToggle").addEventListener("click", toggleBg);
+          document.addEventListener("keydown", function (event) {
+              if (event.code === "Space") {
+                  event.preventDefault();
+                  toggleBg();
+              }
+          });
       }
-      document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-        const text = document.getElementById("shortCodeBlock").textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          const btn = document.getElementById("copyCodeBtn");
-          btn.textContent = "Copied!";
-          setTimeout(() => (btn.textContent = "Copy Code"), 1500);
-        } catch (_) {}
-      });
 
-      var canvas = document.getElementById("changecanvas");
-      var gl = canvas.getContext("webgl");
-      if (!gl) {
-        canvas.insertAdjacentHTML("afterend", '<p style="color:#ff6b6b;">WebGL is not supported.</p>');
-      } else {
-        var vSrc = `attribute vec3 a_Position; void main() { gl_Position = vec4(a_Position, 1.0); }`;
-        var fSrc = `precision mediump float; uniform vec3 u_FragColor; void main() { gl_FragColor = vec4(u_FragColor, 1.0); }`;
-        var vsh = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vsh, vSrc); gl.compileShader(vsh);
-        var fsh = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fsh, fSrc); gl.compileShader(fsh);
-        var prog = gl.createProgram(); gl.attachShader(prog, vsh); gl.attachShader(prog, fsh);
-        gl.linkProgram(prog); gl.useProgram(prog);
-        var loc = gl.getAttribLocation(prog, "a_Position");
-        var uColor = gl.getUniformLocation(prog, "u_FragColor");
-        var vertices = new Float32Array([
-          -1.0, 1.0, 0.0, -1.0, -1.0, 0.0, 1.0, -1.0, 0.0,
-           1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, 1.0, 0.0,
-           0.0, 0.5, 0.0, -0.5, -0.5, 0.0, 0.5, -0.5, 0.0
-        ]);
-        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-        gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(loc);
-        var bgColor = [1.0, 0.0, 0.0], isRed = true;
-        function draw() {
-          gl.uniform3fv(uColor, bgColor); gl.drawArrays(gl.TRIANGLES, 0, 6);
-          gl.uniform3fv(uColor, [0.0, 0.0, 1.0]); gl.drawArrays(gl.TRIANGLES, 6, 3);
-        }
-        function toggleBg() {
-          bgColor = isRed ? [0.0, 1.0, 0.0] : [1.0, 0.0, 0.0];
+      function draw() {
+          // Draw the full-screen background quad
+          gl.uniform3fv(uFragColorLoc, bgColor);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+          // Draw the blue triangle on top of it
+          gl.uniform3fv(uFragColorLoc, [0.0, 0.0, 1.0]);
+          gl.drawArrays(gl.TRIANGLES, 6, 3);
+      }
+
+      function toggleBg() {
+          if (isRed) {
+              bgColor = [0.0, 1.0, 0.0];
+          } else {
+              bgColor = [1.0, 0.0, 0.0];
+          }
           isRed = !isRed;
           draw();
-        }
-        draw();
-        canvas.addEventListener("mousedown", toggleBg);
-        document.getElementById("btnToggle").addEventListener("click", toggleBg);
-        document.addEventListener("keydown", (e) => {
-          if (e.code === "Space") { e.preventDefault(); toggleBg(); }
-        });
       }
+
+      init();
     </script>
+    <script src="../assets/site.js" defer></script>
   </body>
 </html>

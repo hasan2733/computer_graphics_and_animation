@@ -29,88 +29,6 @@
     color: var(--ink);
     font-family: var(--font-display);
   }
-  .top-back {
-    position: fixed;
-    top: 18px;
-    left: 18px;
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: 999px;
-    background: rgba(4, 5, 9, 0.6);
-    border: 1px solid rgba(239, 230, 216, 0.18);
-    color: var(--ink);
-    text-decoration: none;
-    font-family: var(--font-data);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    backdrop-filter: blur(10px);
-  }
-  .top-back:hover {
-    border-color: var(--ember);
-    color: var(--ember);
-  }
-  /* Floating nav bar */
-  .floatnav {
-    position: fixed;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: rgba(4, 5, 9, 0.72);
-    border: 1px solid rgba(239, 230, 216, 0.14);
-    backdrop-filter: blur(14px);
-  }
-  .floatnav a {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-family: var(--font-data);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-    text-decoration: none;
-    transition: color 0.2s, background 0.2s;
-    white-space: nowrap;
-  }
-  .floatnav a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
-  .floatnav a.active { color: var(--ember); }
-  .floatnav .sep { width: 1px; height: 14px; background: rgba(239,230,216,0.14); margin: 0 2px; }
-  /* Footer bar */
-  .footbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 8px 20px;
-    background: rgba(2,3,6,0.72);
-    border-top: 1px solid rgba(239,230,216,0.08);
-    backdrop-filter: blur(10px);
-    font-family: var(--font-data);
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
-    color: var(--ink-dim);
-    pointer-events: auto;
-  }
-  .footbar a { color: var(--ember); text-decoration: none; transition: opacity 0.2s; }
-  .footbar a:hover { opacity: 0.75; }
-  @media (max-width:600px) { .floatnav { display:none; } }
   #gl, #bloom {
     position: fixed;
     inset: 0;
@@ -213,33 +131,21 @@
     dl { font-size: 0.68rem; }
   }
 </style>
-
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* Shell overlay clearance: footer bottom bar wraps to two lines on phones */
+  @media (max-width: 560px) { body.site-shell-overlay .hud { padding-bottom: 104px; } }
+</style>
 </head>
-<body>
-<a class="top-back" href="../index.html">← Home</a>
-
-<!-- Floating nav -->
-<nav class="floatnav" aria-label="Site navigation">
-  <a href="../index.html">Home</a>
-  <span class="sep"></span>
-  <a href="./solar_system.html">Solar System</a>
-  <span class="sep"></span>
-  <a href="./Milkyway_and_we.html">Milky Way</a>
-  <span class="sep"></span>
-  <a href="./planet_lab.html">Planet Lab</a>
-  <span class="sep"></span>
-  <a href="../lab-work-index.html">Lab Docs</a>
-  <span class="sep"></span>
-  <a href="../about-the-author.html">About</a>
-</nav>
-
-<!-- Footer bar -->
-<div class="footbar">
-  <span>© 2026 Computer Graphics &amp; Animation</span>
-  <a href="../index.html">Home</a>
-  <a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noreferrer">GitHub</a>
-  <a href="../about-the-author.html">About the Author</a>
-</div>
+<body class="site-shell-overlay">
+<a class="site-skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-header-inner">
+<a class="site-brand" href="../index.html" aria-label="Computer Graphics and Animation home"><span class="site-brand-mark" aria-hidden="true"></span><span>Computer Graphics<small>and Animation · WebGL Lab</small></span></a>
+<button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<a href="../index.html">Home</a><a href="../index.html#experiences" aria-current="page">Experiences</a><a href="../index.html#lab-work">Lab Work</a><a href="../lab-work-index.html">Documentation</a><a href="../about-the-author.html">About</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav></div></header>
+<main id="main">
 <canvas id="gl" tabindex="0" aria-label="Ray-traced black hole with a lensed accretion disk. Drag to orbit, scroll or pinch to zoom."></canvas>
 <canvas id="bloom" aria-hidden="true"></canvas>
 
@@ -266,6 +172,12 @@
 
 <div id="nogl" hidden>WebGL is not available in this browser, so the black hole cannot be rendered here.</div>
 
+</main>
+<footer class="site-footer"><div class="site-footer-inner">
+<div><h2>Computer Graphics and Animation</h2><p>Interactive WebGL labs and space experiences by Abid Hasan — shaders, buffers, primitives and motion, running live in the browser.</p></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="../index.html">Home</a><a href="../index.html#experiences">Experiences</a><a href="../index.html#lab-work">Lab Work</a><a href="../about-the-author.html">About the Author</a></nav>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="../lab-work-index.html">Lab Documentation</a><a href="https://github.com/hasan2733/computer_graphics_and_animation" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Abid Hasan portfolio</a></nav>
+</div><div class="site-footer-bottom"><span>© <span data-year>2027</span> Computer Graphics and Animation</span><span>Built with plain HTML, CSS and WebGL — no build step.</span></div></footer>
 <script id="vs" type="x-shader/x-vertex">
 attribute vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
@@ -665,5 +577,6 @@ void main() {
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
